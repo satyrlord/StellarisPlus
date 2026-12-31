@@ -64,6 +64,10 @@ Date: 2026-12-31
   - `common/economic_categories/zz_sp_economic_categories.txt`: removed 63 unused `generate_add_modifiers` and
     `generate_mult_modifiers` entries and the unused `starbase_stations` `triggered_upkeep_modifier` reported by
     4.6.2, and dropped the 17 non-GPM categories that became identical to vanilla.
+- Fourth log pass, same day (1,321 `error.log` entries, 8 mod-owned and fixed; `game.log` clean):
+  - Namelist localisation: added 8 leader-name keys (`Emu'uinono`, `Leleo`, `Maolonea`, `Maxi`, `Picchuameb`,
+    `Weeia`, `Woniehe`, and `'uweu'i` mapped in `fantasy_hawaiian.txt` to `SP_CHR_uweui`) to
+    `stellarisplus_namelist_names_l_english.yml`.
 
 Date: 2026-10-09
 
