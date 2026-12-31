@@ -68,6 +68,10 @@ Date: 2026-12-31
   - Namelist localisation: added 8 leader-name keys (`Emu'uinono`, `Leleo`, `Maolonea`, `Maxi`, `Picchuameb`,
     `Weeia`, `Woniehe`, and `'uweu'i` mapped in `fantasy_hawaiian.txt` to `SP_CHR_uweui`) to
     `stellarisplus_namelist_names_l_english.yml`.
+- Fifth log pass, same day (1,331 `error.log` entries, 14 mod-owned and fixed; `game.log` clean):
+  - `localisation/english/stellarisplus_namelist_names_l_english.yml`: restored the UTF-8 BOM (fixing two encoding
+    errors and four cascading missing-key errors) and added 8 newly rolled leader-name keys (`al-Hayrai`,
+    `al-Mednah`, `Ayashuaban`, `Bayal`, `Budufmuka`, `Cuilla`, `Furaha`, `Shela`).
 
 Date: 2026-10-09
 
