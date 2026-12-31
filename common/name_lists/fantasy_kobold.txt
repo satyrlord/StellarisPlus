@@ -1,4 +1,4 @@
-﻿### Fantasy kobold
+### Fantasy kobold
 ### Names all from random name generation at http://fantasynamegenerators.com/
 
 cybrxkhan_fantasy_kobold = {	
@@ -54,7 +54,7 @@ cybrxkhan_fantasy_kobold = {
 		military_station_large = {}	
 	}
 	
-	Fleet_names = {
+	fleet_names = {
 		random_names = {
 			"Clus War Gathering" "Szir War Gathering" "Strurgeng War Gathering" "Veimkaah War Gathering" "Zugro War Gathering" "Xabhre War Gathering"
 		}

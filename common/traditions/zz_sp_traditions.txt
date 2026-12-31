@@ -1,3 +1,4 @@
+# OVERRIDE: zz_sp_ — Simple Traditions and Plentiful Traditions tradition definitions, common/traditions/
 # === merged from 00_government.txt ===
 tr_government_adopt = {
 	modifier = {
@@ -715,7 +716,7 @@ tr_research_signature_research_field = {
 
 tr_research_science_director = {
 	modifier = {
-		job_head_researcher_add = 1
+		job_politician_add = 100
 	}
 
 	tradition_swap = {
@@ -728,7 +729,7 @@ tr_research_science_director = {
 		}
 
 		modifier = {
-			job_calculator_physicist_add = 1
+			job_calculator_physicist_add = 100
 		}
 
 		weight = {
@@ -746,7 +747,7 @@ tr_research_science_director = {
 		}
 
 		modifier = {
-			job_brain_drone_physicist_add = 1
+			job_calculator_physicist_add = 100
 		}
 
 		weight = {

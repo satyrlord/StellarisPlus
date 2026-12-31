@@ -9,10 +9,10 @@ resources = {
 
 included_building_sets = {
     government
-	origin
+    origin
 }
 
-include = {
+included_buildings = {
     building_fe_security_1
     building_fe_security_2
 }

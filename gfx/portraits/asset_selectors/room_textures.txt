@@ -42,6 +42,10 @@ room_selector = {
 		"psionic_room"								= { always = yes }
 		"wilderness_room"							= { always = yes }
 		"infernal_room"								= { always = yes }
+		"nomads_civilian_room"						= { always = yes }
+		"nomads_military_room"						= { always = yes }
+		"nomads_science_room"						= { always = yes }
+		"crusader_room"								= { always = yes }
 	}
 
 	ruler = {
@@ -127,6 +131,43 @@ room_selector = {
 		"galactic_custodian_room" = {
 			exists = owner
 			owner = { is_galactic_custodian = yes }
+		}
+		"marauder_room" = {
+			owner? = {
+				is_country_type = marauder_raiders
+			}
+		}
+		"khan_room" = {
+			owner? = {
+				OR = {
+					is_country_type = awakened_marauders
+					has_country_flag = heir_of_the_khan_khan
+				}
+			}
+		}
+		"nomads_civilian_room" = {
+			exists = owner
+			owner = {
+				capital_scope.ship? = {
+					is_civilian_arkship = yes
+				}
+			}
+		}
+		"nomads_military_room" = {
+			exists = owner
+			owner = {
+				capital_scope.ship? = {
+					is_military_arkship = yes
+				}
+			}
+		}
+		"nomads_science_room" = {
+			exists = owner
+			owner = {
+				capital_scope.ship? = {
+					is_science_arkship = yes
+				}
+			}
 		}
 		"specialist_bulwark_room" = {
 			exists = owner
@@ -250,6 +291,13 @@ room_selector = {
 				NOT = { is_country_type = primitive }
 				is_fallen_empire = no
 				city_graphical_culture = wilderness_01
+			}
+		}
+		"crusader_room" = {
+			owner? = {
+				NOT = { is_country_type = primitive }
+				is_fallen_empire = no
+				city_graphical_culture = crusader_01
 			}
 		}
 		"ethic_ai_room" = {

@@ -410,9 +410,9 @@ district_rw_nexus = {
 district_rw_generator = {
 	base_buildtime = @rw_district_buildtime
 
-
 	zone_slots = {
 		slot_energy
+		slot_energy_urban
 	}
 
 	show_on_uncolonized = {
@@ -499,8 +499,8 @@ district_rw_generator = {
 			owner = { is_hive_empire = yes }
 		}
 		modifier = {
-			planet_housing_add = 1
-			job_technician_drone_add = 1
+			planet_housing_add = 100
+			job_technician_drone_add = 100
 		}
 	}
 
@@ -511,8 +511,8 @@ district_rw_generator = {
 			owner = { is_machine_empire = yes }
 		}
 		modifier = {
-			planet_housing_add = 1
-			job_technician_drone_add = 1
+			planet_housing_add = 100
+			job_technician_drone_add = 100
 		}
 	}
 
@@ -526,8 +526,8 @@ district_rw_generator = {
 			}
 		}
 		modifier = {
-			planet_housing_add = 1
-			job_technician_add = 1
+			planet_housing_add = 100
+			job_technician_add = 100
 		}
 	}
 
@@ -538,8 +538,8 @@ district_rw_generator = {
 			owner = { is_fallen_empire_spiritualist = yes }
 		}
 		modifier = {
-			planet_housing_add = 1
-			job_fe_acolyte_generator_add = 1
+			planet_housing_add = 100
+			job_fe_acolyte_generator_add = 100
 		}
 	}
 #### plentiful traditions
@@ -785,9 +785,9 @@ district_rw_science = {
 district_rw_farming = {
 	base_buildtime = @rw_district_buildtime
 
-
 	zone_slots = {
 		slot_food
+		slot_food_urban
 	}
 
 	show_on_uncolonized = {

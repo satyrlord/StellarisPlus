@@ -1,4 +1,4 @@
-﻿### handmade Finnish
+### handmade Finnish
 ### Names made using a markov generator, input was random text from Finnish-language wikipedia articles
 
 cybrxkhan_handmade_finnish = {	
@@ -54,7 +54,7 @@ cybrxkhan_handmade_finnish = {
 		military_station_large = {}	
 	}
 	
-	Fleet_names = {
+	fleet_names = {
 		random_names = {
 			"Perinaisesta Navy" "Muinaista Navy" "Kulttu Navy" "Kuitettyvt Navy" "Karukko Navy" "Venan Navy" 
 		}

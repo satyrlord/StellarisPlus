@@ -1,4 +1,4 @@
-
+# OVERRIDE: zz_sp_ — custom pop jobs and organic_battery additions, common/pop_jobs/03_worker_jobs.txt
 # === merged from 99_orphan_matrix_complex_jobs.txt ===
 introspective_calculator = {
 	category = complex_drone
@@ -323,18 +323,21 @@ organic_battery = {
 	category = worker
 	is_capped_by_modifier = no
 	
+	tags = { energy }
+
 	possible_pre_triggers = {
 		is_enslaved = yes
 		is_sapient = yes
+		is_robotic = no
 	}
 
 	possible = {
-		has_citizenship_type = { type = citizenship_slavery }
+		has_citizenship_type = { type = citizenship_slavery country = owner }
 		has_slavery_type = { type = slavery_matrix }
 	}
 	
 	resources = {
-		category = planet_jobs
+		category = planet_organic_batteries
 		produces = {
 			energy = 4
 		}

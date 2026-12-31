@@ -1,4 +1,4 @@
-﻿### Fantasy Algonquian
+### Fantasy Algonquian
 ### Names from navajo name generator at http://donjon.bin.sh/name/
 
 
@@ -56,7 +56,7 @@ cybrxkhan_fantasy_algonquian = {
 		military_station_large = {}	
 	}
 	
-	Fleet_names = {
+	fleet_names = {
 		random_names = {
 			"Meki-Wilaw Star Hunters" "Nak Star Hunters" "Hannooaagan Star Hunters" "Enkoonnon Star Hunters" "Sewam Star Hunters" "Mekloota Star Hunters" "Nijlon-Awau Star Hunters" "Matchaw Star Hunters" "Mos Star Hunters" "Kiminu Star Hunters" 
 		}

@@ -1,4 +1,4 @@
-﻿### Fantasy navajo
+### Fantasy navajo
 ### Names from navajo name generator at http://donjon.bin.sh/name/
 
 
@@ -58,7 +58,7 @@ cybrxkhan_fantasy_navajo = {
 		military_station_large = {}	
 	}
 	
-	Fleet_names = {
+	fleet_names = {
 		random_names = {
 			"Naalhasi Starfarers" "Tsialaaba Starfarers" "Johini Starfarers" "Aninahii Starfarers" "Tsidizba Starfarers" "Tsahkahye Starfarers" "Shaadehiye Starfarers" "Ookeeh Starfarers" "Tsidiyabah Starfarers" "Chitiineshashke Starfarers" 
 		}

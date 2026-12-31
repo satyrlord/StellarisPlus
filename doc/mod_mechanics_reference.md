@@ -101,14 +101,14 @@ tradition trees. The mod raises the maximum number of tradition trees
 via a paired constant:
 
 - `NGameplay.TRADITION_CATEGORIES_MAX = 24` in
-  `common/defines/plentiful_traditions_defines.txt`
+  `common/defines/zz_sp_defines.txt`
 - `@max_tradition_trees = 24` in
   `common/scripted_variables/07_scripted_variables_machine_age.txt`
 
 These two values **must be kept in sync** whenever the tradition tree
 count changes.
 
-Other key defines in `common/defines/plentiful_traditions_defines.txt`:
+Other key defines in `common/defines/zz_sp_defines.txt`:
 
 | Define | Value | Description |
 | --- | --- | --- |
@@ -152,7 +152,7 @@ arcology and ring-world variants.
 
 ### Key Files
 
-- Zone definitions: `common/zones/more_zones_*.txt`
+- Zone definitions: `common/zones/zz_sp_zones.txt`
 - Shared job/effect fragments: `common/inline_scripts/more_zones/`
 - District-swap logic: `events/MZ_events.txt`
 - BPV compatibility: `common/scripted_variables/zz_bpv_defines.txt`
@@ -197,9 +197,9 @@ Distribute Luxury Goods, with hidden deposit-based upkeep scaling.
 
 Content files:
 
-- `common/decisions/permanent_decisions_resource_decisions.txt` --
+- `common/decisions/zz_sp_decisions.txt` --
   Decision definitions
-- `common/deposits/permanent_decisions_deposits.txt` -- Hidden
+- `common/deposits/zz_sp_deposits.txt` -- Hidden
   deposits for upkeep
 - `events/permanent_decisions_events.txt` -- Periodic update events
 - `localisation/english/permanent_decisions_l_english.yml` --

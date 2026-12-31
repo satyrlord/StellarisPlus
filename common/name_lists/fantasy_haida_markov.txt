@@ -1,4 +1,4 @@
-﻿### Fantasy Haida
+### Fantasy Haida
 ### Names made with random haida words thrown into a markov generator
 
 
@@ -58,7 +58,7 @@ cybrxkhan_fantasy_haida = {
 		military_station_large = {}	
 	}
 	
-	Fleet_names = {
+	fleet_names = {
 		random_names = {
 			"'waaygud Starfarers" "Xii'as Starfarers" "Xitgáaygu Starfarers" "Qaghan Starfarers" "Tlaangaa Starfarers" "Kidaghaas Starfarers" "K'an Starfarers" "K'udyaa Starfarers" "Xidaangaa Starfarers" 
 		}

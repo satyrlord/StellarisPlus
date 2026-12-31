@@ -1,4 +1,4 @@
-﻿### Fantasy norse
+### Fantasy norse
 ### Names from icelandic name generator at http://www.mwyler.com/fng/ and the norse name generator at http://donjon.bin.sh/name/
 
 cybrxkhan_fantasy_norse = {
@@ -54,7 +54,7 @@ cybrxkhan_fantasy_norse = {
 		military_station_large = {}	
 	}
 	
-	Fleet_names = {
+	fleet_names = {
 		random_names = {
 			"Ragnrithur Host" "Ketleif Host" "Jorhvit Host" "Elunnur Host" "Alfbert Host" "Halffinna Host" "Snorrfinna Host" "Hoddulf Host" "Steinarna Host" "Aevbjartur Host" "Hrimbjort Host" "Thruthormur Host" "Hreskuldur Host" "Svavfrethur Host" "Gislberg Host" 
 		}

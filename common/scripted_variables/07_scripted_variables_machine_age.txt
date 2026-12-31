@@ -44,7 +44,7 @@
 
 @paperclip_scaling_factor = 1.2
 
-@max_tradition_trees = 24 # Keep in sync with NGameplay.TRADITION_CATEGORIES_MAX in common/defines/plentiful_traditions_defines.txt; vanilla was 7
+@max_tradition_trees = 24 # Keep in sync with NGameplay.TRADITION_CATEGORIES_MAX in common/defines/zz_sp_defines.txt; vanilla was 7
 
 # Sanctuary of Toil - base resource production per worker job
 @sanctuary_of_toil_job_produces = 0.375
@@ -61,3 +61,4 @@
 @cyber_focus_specialist_workforce = 0.075
 @cyber_focus_worker_workforce = 0.10
 @cyber_focus_everyone_workforce = 0.05
+@unplugged_augmentation_center_workforce = 0.10

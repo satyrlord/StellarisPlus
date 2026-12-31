@@ -1,4 +1,4 @@
-﻿### Fantasy apostrophe_2
+### Fantasy apostrophe_2
 ### Names all from random name generation at http://www.fantasynamegen.com/ , specifically the ratmen names, with gratituious amounts of apostrophes inserted in
 ### This is kind of a parody of all those apostrophes in fantasy and sci'fi
 
@@ -49,7 +49,7 @@ cybrxkhan_fantasy_apostrophe_2 = {
 		#outpost_station = {	}
 	}
 	
-	Fleet_names = {
+	fleet_names = {
 		random_names = {
 			"Vitt'lo Hunters" "Thanviokrat Hunters" "Siskracis Hunters" "Ratquolvi Hunters" "Tik'ku Hunters" "Dac'kual Hunters" "Mal'ki Hunters" "Kin'skremass Hunters"  "Che'gnaw Hunters"  "Chi'rattgaz Hunters"  "Skellgrisnaardth Hunters"  "Tukfekettin Hunters"   "Kitdecheki Hunters"   "Kar'acvar Hunters"   "Quee Hunters"   "Tcha'azar Hunters"   "Kekti Hunters"   "Visktnaard Hunters"   "Cheratt Hunters" 
 		}

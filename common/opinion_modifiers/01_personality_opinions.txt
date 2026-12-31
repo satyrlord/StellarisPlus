@@ -827,20 +827,19 @@ opinion_zealots_vs_materialists = {
 				has_ai_personality = evangelising_zealots
 				has_ai_personality = awakened_fallen_empire_spiritualist
 			}
-			OR = {
-				has_ethic = "ethic_spiritualist"
-				has_ethic = "ethic_fanatic_spiritualist"
-			}
-			OR = {
-				FROM = { has_ethic = "ethic_materialist" }
-				FROM = { has_ethic = "ethic_fanatic_materialist" }
-			}
+			is_spiritualist = yes
+			FROM = { is_materialist = yes }
 		}
 	}
 }
 
 opinion_hw_vs_pacifist = {
 	opinion = {
+		modifier = {
+			add = -150
+			has_ai_personality = honorbound_warriors
+			FROM = { has_ethic = "ethic_absolute_pacifist" }
+		}
 		modifier = {
 			add = -100
 			has_ai_personality = honorbound_warriors

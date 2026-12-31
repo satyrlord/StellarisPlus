@@ -1,4 +1,6 @@
-	#############
+@pop_assembly_ai_weight = 100
+
+#############
 # Robot buildings
 #############
 
@@ -7,6 +9,7 @@ building_robot_assembly_plant = {
 	planet_limit = 1
 
 	category = pop_assembly
+	additional_ai_weight = @pop_assembly_ai_weight
 
 	building_sets = {
 		government
@@ -376,6 +379,7 @@ building_machine_assembly_plant = {
 	planet_limit = 1
 
 	category = pop_assembly
+	additional_ai_weight = @pop_assembly_ai_weight
 
 	building_sets = {
 		government
@@ -579,6 +583,7 @@ building_spawning_pool = {
 	planet_limit = 1
 
 	category = pop_assembly
+	additional_ai_weight = @pop_assembly_ai_weight
 
 	building_sets = {
 		government
@@ -884,6 +889,7 @@ building_necrophage_elevation_chamber = {
 	triggered_desc = {
 		text = necrophage_elevation_timer_tooltip
 		trigger = {
+			exists = carrier
 			has_carrier_flag = necrophage_elevation_timer
 		}
 	}
@@ -1022,6 +1028,7 @@ building_necrophage_house_of_apotheosis = {
 	triggered_desc = {
 		text = necrophage_elevation_timer_tooltip
 		trigger = {
+			exists = carrier
 			has_carrier_flag = necrophage_elevation_timer
 		}
 	}
@@ -1035,6 +1042,7 @@ building_clone_vats = {
 	base_buildtime = @b1_time
 
 	category = pop_assembly
+	additional_ai_weight = @[ pop_assembly_ai_weight * 1.5 ]
 
 	planet_limit = {
 		base = 1
@@ -1154,6 +1162,14 @@ building_clone_vats = {
 		AMOUNT = 4.5
 	}
 
+	inline_script = {
+		script = output/bonus_pop_growth
+		TRIGGER = "owner? = {
+			has_country_flag = has_hall_module_propagation
+		}"
+		AMOUNT = @galactic_hall_module_propagation_assembly
+	}
+
 	triggered_planet_modifier = {
 		potential = {
 			exists = owner
@@ -1200,54 +1216,69 @@ building_clone_vats = {
 			NOMADIC_COST_MULT = @nomadic_minerals_to_strategic_ratio
 		}
 		# Organic/Lithoid/infernal cost
-		cost = {
-			trigger = {
-				exists = owner
-				owner = { is_lithoid_or_infernal_empire = no }
-				NOT = {
-					owner = { has_ascension_perk = ap_plentiful_traditions_vast_slave_procreation }
+		inline_script = {
+			script = buildings/nomadic_cost_switcher_with_additional_trigger
+			TRIGGER = "
+				owner? = { is_lithoid_or_infernal_empire = no }
+				NAND = {
+					owner? = { has_ascension_perk = ap_plentiful_traditions_vast_slave_procreation }
 					OR = {
 						has_building = building_plentiful_traditions_advanced_slave_processing
 						has_building = building_slave_processing
 					}
 				}
-			}
-			food = 500
+			"
+			REGULAR_RESOURCE = food
+			NOMADIC_RESOURCE = exotic_gases
+			COST = 500
+			NOMADIC_COST_MULT = @nomadic_minerals_to_strategic_ratio
 		}
-		cost = {
-			trigger = {
-				exists = owner
-				owner = { is_lithoid_or_infernal_empire = yes }
-				NOT = {
-					owner = { has_ascension_perk = ap_plentiful_traditions_vast_slave_procreation }
+		inline_script = {
+			script = buildings/nomadic_cost_switcher_with_additional_trigger
+			TRIGGER = "
+				owner? = { is_lithoid_or_infernal_empire = yes }
+				NAND = {
+					owner? = { has_ascension_perk = ap_plentiful_traditions_vast_slave_procreation }
 					OR = {
 						has_building = building_plentiful_traditions_advanced_slave_processing
 						has_building = building_slave_processing
 					}
 				}
-			}
-			energy = 500
+			"
+			REGULAR_RESOURCE = energy
+			NOMADIC_RESOURCE = rare_crystals
+			COST = 500
+			NOMADIC_COST_MULT = @nomadic_minerals_to_strategic_ratio
 		}
-		
-				# Org/Lith cost mit Perk etc.
-		cost = {
-			trigger = {
-				exists = owner
-				owner = { is_lithoid_or_infernal_empire = no }
-				owner = { has_ascension_perk = ap_plentiful_traditions_vast_slave_procreation }
+		# Plentiful Traditions: half cost with Vast Slave Procreation and a slave processing building
+		inline_script = {
+			script = buildings/nomadic_cost_switcher_with_additional_trigger
+			TRIGGER = "
+				owner? = { is_lithoid_or_infernal_empire = no }
+				owner? = { has_ascension_perk = ap_plentiful_traditions_vast_slave_procreation }
 				OR = {
 					has_building = building_plentiful_traditions_advanced_slave_processing
 					has_building = building_slave_processing
 				}
-			}
-			food = 250
+			"
+			REGULAR_RESOURCE = food
+			NOMADIC_RESOURCE = exotic_gases
+			COST = 250
+			NOMADIC_COST_MULT = @nomadic_minerals_to_strategic_ratio
 		}
 		inline_script = {
 			script = buildings/nomadic_cost_switcher_with_additional_trigger
-			TRIGGER = "owner? = { is_lithoid_or_infernal_empire = yes }"
+			TRIGGER = "
+				owner? = { is_lithoid_or_infernal_empire = yes }
+				owner? = { has_ascension_perk = ap_plentiful_traditions_vast_slave_procreation }
+				OR = {
+					has_building = building_plentiful_traditions_advanced_slave_processing
+					has_building = building_slave_processing
+				}
+			"
 			REGULAR_RESOURCE = energy
 			NOMADIC_RESOURCE = rare_crystals
-			COST = 500
+			COST = 250
 			NOMADIC_COST_MULT = @nomadic_minerals_to_strategic_ratio
 		}
 
@@ -1262,8 +1293,8 @@ building_clone_vats = {
 				owner = {
 					is_lithoid_or_infernal_empire = no
 				}
-				NOT = {
-					owner = { has_ascension_perk = ap_plentiful_traditions_vast_slave_procreation }
+				NAND = {
+					owner? = { has_ascension_perk = ap_plentiful_traditions_vast_slave_procreation }
 					OR = {
 						has_building = building_plentiful_traditions_advanced_slave_processing
 						has_building = building_slave_processing
@@ -1279,42 +1310,31 @@ building_clone_vats = {
 					is_lithoid_or_infernal_empire = no
 					has_cloning_tradition = yes
 				}
-				NOT = {
-					owner = { has_ascension_perk = ap_plentiful_traditions_vast_slave_procreation }
+			}
+			food = 15
+		}
+		upkeep = {
+			trigger = {
+				exists = owner
+				owner = {
+					is_lithoid_empire = yes
+				}
+				NAND = {
+					owner? = { has_ascension_perk = ap_plentiful_traditions_vast_slave_procreation }
 					OR = {
 						has_building = building_plentiful_traditions_advanced_slave_processing
 						has_building = building_slave_processing
 					}
 				}
 			}
-			food = 15
+			minerals = 15
 		}
-		# Org/Lith upkeep mit Perk
 		upkeep = {
 			trigger = {
 				exists = owner
 				owner = {
-					is_lithoid_or_infernal_empire = no
+					is_lithoid_empire = yes
 					has_cloning_tradition = yes
-				}
-				owner = { has_ascension_perk = ap_plentiful_traditions_vast_slave_procreation }
-				OR = {
-					has_building = building_plentiful_traditions_advanced_slave_processing
-					has_building = building_slave_processing
-				}
-			}
-			food = 15
-		}
-		upkeep = {
-			trigger = {
-				exists = owner
-				owner = {
-					is_lithoid_or_infernal_empire = yes
-				}
-				owner = { has_ascension_perk = ap_plentiful_traditions_vast_slave_procreation }
-				OR = {
-					has_building = building_plentiful_traditions_advanced_slave_processing
-					has_building = building_slave_processing
 				}
 			}
 			minerals = 15
@@ -1324,6 +1344,13 @@ building_clone_vats = {
 				exists = owner
 				owner = {
 					is_infernal_empire = yes
+				}
+				NAND = {
+					owner? = { has_ascension_perk = ap_plentiful_traditions_vast_slave_procreation }
+					OR = {
+						has_building = building_plentiful_traditions_advanced_slave_processing
+						has_building = building_slave_processing
+					}
 				}
 			}
 			alloys = @b2_alloy_upkeep

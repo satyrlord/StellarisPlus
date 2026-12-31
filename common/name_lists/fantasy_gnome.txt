@@ -1,4 +1,4 @@
-﻿### Fantasy Gnome
+### Fantasy Gnome
 ### Names all from random name generation at http://fantasynamegenerators.com/
 
 cybrxkhan_fantasy_gnome = {
@@ -54,7 +54,7 @@ cybrxkhan_fantasy_gnome = {
 		military_station_large = {}	
 	}
 	
-	Fleet_names = {
+	fleet_names = {
 		random_names = {
 			"Zamjest Startrekkers" "Baap Startrekkers" "Maknog Startrekkers" "Smakpit Startrekkers" "Frynsmep Startrekkers" "Jambim Startrekkers" "Fihip Startrekkers" "Nonkec Startrekkers" 
 		}

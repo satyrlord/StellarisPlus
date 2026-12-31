@@ -1,3 +1,4 @@
+# OVERRIDE: zz_sp_ — custom triggers and extended vanilla trigger overrides, common/scripted_triggers/
 # === merged from 00_eotf_chain_triggers.txt ===
 # Any owned planet in a system whose star has eotf_ancient_legacy_chain_system (use solar_system = { has_star_flag … }, not solar_system.star).
 eotf_ancient_legacy_chain_has_survey_candidate = {
@@ -371,42 +372,37 @@ specialist_job_check_trigger = {
 
 # === merged from zzz_overwrite_triggers.txt ===
 has_precursor_intro = {
-    OR = {
-        # Vanilla
-        has_country_flag = cybrex_intro
-        has_country_flag = first_league_intro
-        has_country_flag = irassian_intro
-        has_country_flag = vultaum_intro
-        has_country_flag = yuht_intro
-        # Ancient Relics
-        has_country_flag = zroni_intro
-        has_country_flag = baol_intro
-        # Cosmic Storms
-        has_country_flag = inetian_intro
-        has_country_flag = adakkaria_intro
-        # Still in the early stages of 'On the Shoulders of Giants'
-        AND = {
-            has_origin = origin_shoulders_of_giants
-            NOT = { has_country_flag = origin_shoulders_closure }
-        }
-        # Forgotten Empires
-        has_country_flag = alshigans_intro
-        has_country_flag = astanine_intro
-        has_country_flag = coprea_intro
-        has_country_flag = sless_intro
-        has_country_flag = vinarii_intro
-        # Forgotten History
-        has_country_flag = plexi_intro
-        has_country_flag = lartia_intro
-        # More Precursors
-        has_country_flag = ixardian_intro
-        has_country_flag = werediran_intro
-        has_country_flag = ezentian_intro
-        # Unavoidable Changes
-        has_country_flag = volgan_intro
-        # Orphaned Matrix Origin
-        has_origin = origin_orphan_matrix
-    }
+	OR = {
+		has_country_flag = vultaum_intro
+		has_country_flag = yuht_intro
+		has_country_flag = first_league_intro
+		has_country_flag = irassian_intro
+		has_country_flag = cybrex_intro
+		has_country_flag = zroni_intro
+		has_country_flag = baol_intro
+		# Cosmic Storms
+		has_country_flag = inetian_intro
+		has_country_flag = adakkaria_intro
+		# Vanilla 4.6: covers 'On the Shoulders of Giants' and 'Lost Makers'
+		is_precursor_intro_delayed = yes
+		# Forgotten Empires
+		has_country_flag = alshigans_intro
+		has_country_flag = astanine_intro
+		has_country_flag = coprea_intro
+		has_country_flag = sless_intro
+		has_country_flag = vinarii_intro
+		# Forgotten History
+		has_country_flag = plexi_intro
+		has_country_flag = lartia_intro
+		# More Precursors
+		has_country_flag = ixardian_intro
+		has_country_flag = werediran_intro
+		has_country_flag = ezentian_intro
+		# Unavoidable Changes
+		has_country_flag = volgan_intro
+		# Orphaned Matrix Origin
+		has_origin = origin_orphan_matrix
+	}
 }
 # === merged from zz_sp_gpm_relic_compat.txt ===
 # zz_sp_ late override: narrow GPM relic probing to relic keys that StellarisPlus actually provides.

@@ -20,12 +20,9 @@ building_autochthon_monument = {
 			has_modifier = penal_colony
 		}
 		owner = {
-			NOR = {
-				is_gestalt = yes
-				is_megacorp = yes
-				is_memorialist_empire = yes
-				is_entropy_drinkers_empire = yes
-			}
+			is_gestalt = no
+			is_megacorp = no
+			can_have_default_memorial = yes
 		}
 		owner = {
 			is_ai = no
@@ -40,8 +37,7 @@ building_autochthon_monument = {
 				OR = {
 					is_gestalt = yes
 					is_megacorp = yes
-					is_memorialist_empire = yes
-					is_entropy_drinkers_empire = yes
+					can_have_default_memorial = no
 				}
 			}
 		}
@@ -65,16 +61,31 @@ building_autochthon_monument = {
 
 	planet_modifier = {
 		planet_jobs_unity_produces_mult = 0.05
-		planet_civilians_unity_produces_add = 0.1
-		planet_civilians_consumer_goods_upkeep_add = 0.1
+	}
+
+	inline_script = {
+		script = jobs/culture_workers_add
+		COUNT = @building_static_jobs_low
+	}
+
+	triggered_planet_modifier = {
+		potential = { has_force_of_will_dlc = yes }
+		pop_government_ethic_attraction = 0.50
+	}
+
+	# Homogeneity Tenet - Non Gestalt
+	triggered_planet_modifier = {
+		potential = {
+			owner = {
+				has_active_tenet = tenet_homogeneity
+			}
+		}
+		founder_species_growth_mult = 1
+		mult = owner.modifier:non_gestalt_memorials_species_growth_mult
 	}
 
 	triggered_desc = {
 		text = building_autochthon_monument_effect
-	}
-
-	triggered_desc = {
-		text = job_civilian_ethics_effect
 	}
 
 	prerequisites = {
@@ -96,8 +107,7 @@ building_autochthon_monument = {
 	show_tech_unlock_if = {
 		is_gestalt = no
 		is_megacorp = no
-		is_memorialist_empire = no
-		is_entropy_drinkers_empire = no
+		can_have_default_memorial = yes
 	}
 
 	ai_resource_production = {
@@ -126,12 +136,9 @@ building_heritage_site = {
 			has_modifier = penal_colony
 		}
 		owner = {
-			NOR = {
-				is_gestalt = yes
-				is_megacorp = yes
-				is_memorialist_empire = yes
-				is_entropy_drinkers_empire = yes
-			}
+			is_gestalt = no
+			is_megacorp = no
+			can_have_default_memorial = yes
 		}
 	}
 
@@ -147,8 +154,7 @@ building_heritage_site = {
 				OR = {
 					is_gestalt = yes
 					is_megacorp = yes
-					is_memorialist_empire = yes
-					is_entropy_drinkers_empire = yes
+					can_have_default_memorial = no
 				}
 			}
 		}
@@ -184,16 +190,31 @@ building_heritage_site = {
 
 	planet_modifier = {
 		planet_jobs_unity_produces_mult = 0.10
-		planet_civilians_unity_produces_add = 0.1
-		planet_civilians_consumer_goods_upkeep_add = 0.1
+	}
+
+	inline_script = {
+		script = jobs/culture_workers_add
+		COUNT = @building_static_jobs
+	}
+
+	triggered_planet_modifier = {
+		potential = { has_force_of_will_dlc = yes }
+		pop_government_ethic_attraction = 0.50
+	}
+
+	# Homogeneity Tenet - Non Gestalt
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				has_active_tenet = tenet_homogeneity
+			}
+		}
+		founder_species_growth_mult = 1
+		mult = owner.modifier:non_gestalt_memorials_species_growth_mult
 	}
 
 	triggered_desc = {
 		text = building_heritage_site_effect
-	}
-
-	triggered_desc = {
-		text = job_civilian_ethics_effect
 	}
 
 	prerequisites = {
@@ -203,8 +224,7 @@ building_heritage_site = {
 	show_tech_unlock_if = {
 		is_gestalt = no
 		is_megacorp = no
-		is_memorialist_empire = no
-		is_entropy_drinkers_empire = no
+		can_have_default_memorial = yes
 	}
 
 	ai_resource_production = {
@@ -234,12 +254,9 @@ building_hypercomms_forum = {
 			has_modifier = penal_colony
 		}
 		owner = {
-			NOR = {
-				is_gestalt = yes
-				is_megacorp = yes
-				is_memorialist_empire = yes
-				is_entropy_drinkers_empire = yes
-			}
+			is_gestalt = no
+			is_megacorp = no
+			can_have_default_memorial = yes
 		}
 	}
 
@@ -255,8 +272,7 @@ building_hypercomms_forum = {
 				OR = {
 					is_gestalt = yes
 					is_megacorp = yes
-					is_memorialist_empire = yes
-					is_entropy_drinkers_empire = yes
+					can_have_default_memorial = no
 				}
 			}
 		}
@@ -292,16 +308,31 @@ building_hypercomms_forum = {
 
 	planet_modifier = {
 		planet_jobs_unity_produces_mult = 0.15
-		planet_civilians_unity_produces_add = 0.1
-		planet_civilians_consumer_goods_upkeep_add = 0.1
+	}
+
+	inline_script = {
+		script = jobs/culture_workers_add
+		COUNT = @building_static_jobs_medium
+	}
+
+	triggered_planet_modifier = {
+		potential = { has_force_of_will_dlc = yes }
+		pop_government_ethic_attraction = 0.50
+	}
+
+	# Homogeneity Tenet - Non Gestalt
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				has_active_tenet = tenet_homogeneity
+			}
+		}
+		founder_species_growth_mult = 1
+		mult = owner.modifier:non_gestalt_memorials_species_growth_mult
 	}
 
 	triggered_desc = {
 		text = building_hypercomms_forum_effect
-	}
-
-	triggered_desc = {
-		text = job_civilian_ethics_effect
 	}
 
 	prerequisites = {
@@ -315,8 +346,7 @@ building_hypercomms_forum = {
 	show_tech_unlock_if = {
 		is_gestalt = no
 		is_megacorp = no
-		is_memorialist_empire = no
-		is_entropy_drinkers_empire = no
+		can_have_default_memorial = yes
 	}
 }
 
@@ -380,11 +410,10 @@ building_bureaucratic_1 = {
 	resources = {
 		category = planet_buildings
 		inline_script = {
-			script = buildings/nomadic_cost_switcher
+			script = buildings/nomadic_cost_switcher_unitary_admin
 			REGULAR_RESOURCE = minerals
 			NOMADIC_RESOURCE = rare_crystals
 			COST = @b1_minerals
-			NOMADIC_COST_MULT = @nomadic_minerals_to_strategic_ratio
 		}
 		upkeep = {
 			energy = @b1_upkeep
@@ -452,14 +481,14 @@ building_bureaucratic_2 = {
 	resources = {
 		category = planet_buildings
 		inline_script = {
-			script = buildings/nomadic_cost_switcher
+			script = buildings/nomadic_cost_switcher_unitary_admin
 			REGULAR_RESOURCE = minerals
 			NOMADIC_RESOURCE = rare_crystals
 			COST = @b2_minerals
-			NOMADIC_COST_MULT = @nomadic_minerals_to_strategic_ratio
 		}
 		cost = {
 			rare_crystals = @b2_rare_cost
+			mult = value:unitary_admin_building_cost_mult
 		}
 		upkeep = {
 			energy = @b2_upkeep
@@ -475,51 +504,12 @@ building_bureaucratic_2 = {
 		potential = {
 			exists = owner
 			owner = {
-				is_megacorp = no
-				is_worker_coop_empire = no
-			}
-			owner = {
 				has_tradition = tr_plentiful_aspiration_3
 			}
 		}
 		modifier = {
 			job_bureaucrat_add = @building_static_jobs
 		}
-	}
-
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner
-			owner = {
-				is_megacorp = yes
-				is_worker_coop_empire = no
-			}
-			owner = {
-				has_tradition = tr_plentiful_aspiration_3
-			}
-		}
-		modifier = {
-			job_manager_add = @building_static_jobs
-		}
-	}
-
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner
-			owner = {
-				is_worker_coop_empire = yes
-			}
-			owner = {
-				has_tradition = tr_plentiful_aspiration_3
-			}
-		}
-		modifier = {
-			job_steward_add = @building_static_jobs
-		}
-	}
-	
-	upgrades = {
-		"building_bureaucratic_3"
 	}
 
 	prerequisites = {
@@ -578,14 +568,14 @@ building_bureaucratic_3 = {
 	resources = {
 		category = planet_buildings
 		inline_script = {
-			script = buildings/nomadic_cost_switcher
+			script = buildings/nomadic_cost_switcher_unitary_admin
 			REGULAR_RESOURCE = minerals
 			NOMADIC_RESOURCE = rare_crystals
 			COST = @b3_minerals
-			NOMADIC_COST_MULT = @nomadic_minerals_to_strategic_ratio
 		}
 		cost = {
 			rare_crystals = @b3_rare_cost
+			mult = value:unitary_admin_building_cost_mult
 		}
 		upkeep = {
 			energy = @b3_upkeep
@@ -602,46 +592,11 @@ building_bureaucratic_3 = {
 		potential = {
 			exists = owner
 			owner = {
-				is_megacorp = no
-				is_worker_coop_empire = no
-			}
-			owner = {
 				has_tradition = tr_plentiful_aspiration_3
 			}
 		}
 		modifier = {
 			job_bureaucrat_add = @building_static_jobs
-		}
-	}
-
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner
-			owner = {
-				is_megacorp = yes
-				is_worker_coop_empire = no
-			}
-			owner = {
-				has_tradition = tr_plentiful_aspiration_3
-			}
-		}
-		modifier = {
-			job_manager_add = @building_static_jobs
-		}
-	}
-
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner
-			owner = {
-				is_worker_coop_empire = yes
-			}
-			owner = {
-				has_tradition = tr_plentiful_aspiration_3
-			}
-		}
-		modifier = {
-			job_steward_add = @building_static_jobs
 		}
 	}
 
@@ -731,13 +686,12 @@ building_temple = {
 	}
 
 	resources = {
-		category = planet_buildings
+		category = planet_buildings_temples
 		inline_script = {
-			script = buildings/nomadic_cost_switcher
+			script = buildings/nomadic_cost_switcher_unitary_admin
 			REGULAR_RESOURCE = minerals
 			NOMADIC_RESOURCE = rare_crystals
 			COST = @b1_minerals
-			NOMADIC_COST_MULT = @nomadic_minerals_to_strategic_ratio
 		}
 		upkeep = {
 			energy = @b1_upkeep
@@ -819,14 +773,14 @@ building_holotemple = {
 	resources = {
 		category = planet_buildings
 		inline_script = {
-			script = buildings/nomadic_cost_switcher
+			script = buildings/nomadic_cost_switcher_unitary_admin
 			REGULAR_RESOURCE = minerals
 			NOMADIC_RESOURCE = rare_crystals
 			COST = @b2_minerals
-			NOMADIC_COST_MULT = @nomadic_minerals_to_strategic_ratio
 		}
 		cost = {
 			rare_crystals = @b2_rare_cost
+			mult = value:unitary_admin_building_cost_mult
 		}
 		upkeep = {
 			energy = @b2_upkeep
@@ -844,47 +798,11 @@ building_holotemple = {
 		potential = {
 			exists = owner
 			owner = {
-				is_megacorp = no
-				is_worker_coop_empire = no
-			}
-			owner = {
 				has_tradition = tr_plentiful_aspiration_3
 			}
 		}
 		modifier = {
 			job_bureaucrat_add = @building_static_jobs
-		}
-	}
-
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner
-			owner = {
-				is_megacorp = yes
-				is_worker_coop_empire = no
-			}
-			owner = {
-				has_tradition = tr_plentiful_aspiration_3
-			}
-		}
-		modifier = {
-			job_manager_add = @building_static_jobs
-		}
-	}
-
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner
-			owner = {
-				is_megacorp = yes
-				is_worker_coop_empire = yes
-			}
-			owner = {
-				has_tradition = tr_plentiful_aspiration_3
-			}
-		}
-		modifier = {
-			job_steward_add = @building_static_jobs
 		}
 	}
 	
@@ -955,14 +873,14 @@ building_sacred_nexus = {
 	resources = {
 		category = planet_buildings
 		inline_script = {
-			script = buildings/nomadic_cost_switcher
+			script = buildings/nomadic_cost_switcher_unitary_admin
 			REGULAR_RESOURCE = minerals
 			NOMADIC_RESOURCE = rare_crystals
 			COST = @b3_minerals
-			NOMADIC_COST_MULT = @nomadic_minerals_to_strategic_ratio
 		}
 		cost = {
 			rare_crystals = @b3_rare_cost
+			mult = value:unitary_admin_building_cost_mult
 		}
 		upkeep = {
 			energy = @b3_upkeep
@@ -979,10 +897,6 @@ building_sacred_nexus = {
 		potential = {
 			exists = owner
 			owner = {
-				is_megacorp = no
-				is_worker_coop_empire = no
-			}
-			owner = {
 				has_tradition = tr_plentiful_aspiration_3
 			}
 		}
@@ -993,43 +907,11 @@ building_sacred_nexus = {
 
 	triggered_planet_modifier = {
 		potential = {
-			exists = owner
-			owner = {
-				is_megacorp = yes
-				is_worker_coop_empire = no
-			}
-			owner = {
-				has_tradition = tr_plentiful_aspiration_3
-			}
-		}
-		modifier = {
-			job_manager_add = @building_static_jobs
-		}
-	}
-
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner
-			owner = {
-				is_megacorp = yes
-				is_worker_coop_empire = yes
-			}
-			owner = {
-				has_tradition = tr_plentiful_aspiration_3
-			}
-		}
-		modifier = {
-			job_steward_add = @building_static_jobs
-		}
-	}
-
-	triggered_planet_modifier = {
-		potential = {
 			exists = owner.federation
 			owner.federation = { has_federation_perk = all_the_priests_2 }
 			owner = {				has_tradition = tr_plentiful_aspiration_3			}
 		}
-		job_high_priest_add = @building_static_jobs
+		job_politician_add = @building_static_jobs
 	}	
 
 	prerequisites = {
@@ -1100,11 +982,10 @@ building_uplink_node = {
 	resources = {
 		category = planet_buildings
 		inline_script = {
-			script = buildings/nomadic_cost_switcher
+			script = buildings/nomadic_cost_switcher_unitary_admin
 			REGULAR_RESOURCE = minerals
 			NOMADIC_RESOURCE = rare_crystals
 			COST = @b1_minerals
-			NOMADIC_COST_MULT = @nomadic_minerals_to_strategic_ratio
 		}
 		upkeep = {
 			energy = @b1_upkeep
@@ -1185,14 +1066,14 @@ building_network_junction = {
 	resources = {
 		category = planet_buildings
 		inline_script = {
-			script = buildings/nomadic_cost_switcher
+			script = buildings/nomadic_cost_switcher_unitary_admin
 			REGULAR_RESOURCE = minerals
 			NOMADIC_RESOURCE = rare_crystals
 			COST = @b2_minerals
-			NOMADIC_COST_MULT = @nomadic_minerals_to_strategic_ratio
 		}
 		cost = {
 			rare_crystals = @b2_rare_cost
+			mult = value:unitary_admin_building_cost_mult
 		}
 		upkeep = {
 			energy = @b2_upkeep
@@ -1272,14 +1153,14 @@ building_system_conflux = {
 	resources = {
 		category = planet_buildings
 		inline_script = {
-			script = buildings/nomadic_cost_switcher
+			script = buildings/nomadic_cost_switcher_unitary_admin
 			REGULAR_RESOURCE = minerals
 			NOMADIC_RESOURCE = rare_crystals
 			COST = @b3_minerals
-			NOMADIC_COST_MULT = @nomadic_minerals_to_strategic_ratio
 		}
 		cost = {
 			rare_crystals = @b3_rare_cost
+			mult = value:unitary_admin_building_cost_mult
 		}
 		upkeep = {
 			energy = @b3_upkeep
@@ -1369,11 +1250,10 @@ building_hive_node = {
 	resources = {
 		category = planet_buildings
 		inline_script = {
-			script = buildings/nomadic_cost_switcher
+			script = buildings/nomadic_cost_switcher_unitary_admin
 			REGULAR_RESOURCE = minerals
 			NOMADIC_RESOURCE = rare_crystals
 			COST = @b1_minerals
-			NOMADIC_COST_MULT = @nomadic_minerals_to_strategic_ratio
 		}
 		upkeep = {
 			energy = @b1_upkeep
@@ -1398,7 +1278,7 @@ building_hive_node = {
 			}
 		}
 		modifier = {
-			job_synapse_drone_add = @building_static_jobs
+			job_coordinator_add = @building_static_jobs
 		}
 	}
 
@@ -1447,14 +1327,14 @@ building_hive_cluster = {
 	resources = {
 		category = planet_buildings
 		inline_script = {
-			script = buildings/nomadic_cost_switcher
+			script = buildings/nomadic_cost_switcher_unitary_admin
 			REGULAR_RESOURCE = minerals
 			NOMADIC_RESOURCE = rare_crystals
 			COST = @b2_minerals
-			NOMADIC_COST_MULT = @nomadic_minerals_to_strategic_ratio
 		}
 		cost = {
 			exotic_gases = @b2_rare_cost
+			mult = value:unitary_admin_building_cost_mult
 		}
 		upkeep = {
 			energy = @b2_upkeep
@@ -1480,17 +1360,6 @@ building_hive_cluster = {
 		job_coordinator_add = @b2_jobs
 	}
 
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner
-			owner = {
-				has_active_tradition = tr_domination_synaptic_extensions
-			}
-		}
-		modifier = {
-			planet_housing_add = 200
-		}
-	}
 
 	triggered_planet_modifier = {
 		potential = {
@@ -1500,7 +1369,7 @@ building_hive_cluster = {
 			}
 		}
 		modifier = {
-			job_synapse_drone_add = @building_static_jobs
+			job_coordinator_add = @building_static_jobs
 		}
 	}
 
@@ -1551,14 +1420,14 @@ building_hive_confluence = {
 	resources = {
 		category = planet_buildings
 		inline_script = {
-			script = buildings/nomadic_cost_switcher
+			script = buildings/nomadic_cost_switcher_unitary_admin
 			REGULAR_RESOURCE = minerals
 			NOMADIC_RESOURCE = rare_crystals
 			COST = @b3_minerals
-			NOMADIC_COST_MULT = @nomadic_minerals_to_strategic_ratio
 		}
 		cost = {
 			exotic_gases = @b3_rare_cost
+			mult = value:unitary_admin_building_cost_mult
 		}
 		upkeep = {
 			energy = @b3_upkeep
@@ -1585,21 +1454,10 @@ building_hive_confluence = {
 			}
 		}
 		modifier = {
-			job_synapse_drone_add = @building_static_jobs
+			job_coordinator_add = @building_static_jobs
 		}
 	}
 
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner
-			owner = {
-				has_active_tradition = tr_domination_synaptic_extensions
-			}
-		}
-		modifier = {
-			planet_housing_add = 200
-		}
-	}
 
 	planet_modifier = {
 		pop_coordinator_bonus_workforce_mult = 0.10
@@ -1660,11 +1518,10 @@ building_sacrificial_temple_1 = {
 	resources = {
 		category = planet_buildings
 		inline_script = {
-			script = buildings/nomadic_cost_switcher
+			script = buildings/nomadic_cost_switcher_unitary_admin
 			REGULAR_RESOURCE = minerals
 			NOMADIC_RESOURCE = rare_crystals
 			COST = @b1_minerals
-			NOMADIC_COST_MULT = @nomadic_minerals_to_strategic_ratio
 		}
 		upkeep = {
 			energy = @b1_upkeep
@@ -1747,14 +1604,14 @@ building_sacrificial_temple_2 = {
 	resources = {
 		category = planet_buildings
 		inline_script = {
-			script = buildings/nomadic_cost_switcher
+			script = buildings/nomadic_cost_switcher_unitary_admin
 			REGULAR_RESOURCE = minerals
 			NOMADIC_RESOURCE = rare_crystals
 			COST = @b2_minerals
-			NOMADIC_COST_MULT = @nomadic_minerals_to_strategic_ratio
 		}
 		cost = {
 			exotic_gases = @b2_rare_cost
+			mult = value:unitary_admin_building_cost_mult
 		}
 		upkeep = {
 			energy = @b2_upkeep
@@ -1776,48 +1633,12 @@ building_sacrificial_temple_2 = {
 		potential = {
 			exists = owner
 			owner = {
-				is_megacorp = no
-				is_worker_coop_empire = no
-			}
-			owner = {
 				has_tradition = tr_plentiful_aspiration_3
 			}
 		}
 		modifier = {
 			job_bureaucrat_add = @building_static_jobs
 			job_mortal_initiate_add = @building_static_jobs
-		}
-	}
-	
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner
-			owner = {
-				is_megacorp = yes
-				is_worker_coop_empire = no
-			}
-			owner = {
-				has_tradition = tr_plentiful_aspiration_3
-			}
-		}
-		modifier = {
-			job_manager_add = @building_static_jobs
-		}
-	}
-
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner
-			owner = {
-				is_megacorp = yes
-				is_worker_coop_empire = yes
-			}
-			owner = {
-				has_tradition = tr_plentiful_aspiration_3
-			}
-		}
-		modifier = {
-			job_steward_add = @building_static_jobs
 		}
 	}
 	
@@ -1870,14 +1691,14 @@ building_sacrificial_temple_3 = {
 	resources = {
 		category = planet_buildings
 		inline_script = {
-			script = buildings/nomadic_cost_switcher
+			script = buildings/nomadic_cost_switcher_unitary_admin
 			REGULAR_RESOURCE = minerals
 			NOMADIC_RESOURCE = rare_crystals
 			COST = @b3_minerals
-			NOMADIC_COST_MULT = @nomadic_minerals_to_strategic_ratio
 		}
 		cost = {
 			exotic_gases = @b3_rare_cost
+			mult = value:unitary_admin_building_cost_mult
 		}
 		upkeep = {
 			energy = @b3_upkeep
@@ -1899,48 +1720,12 @@ building_sacrificial_temple_3 = {
 		potential = {
 			exists = owner
 			owner = {
-				is_megacorp = no
-				is_worker_coop_empire = no
-			}
-			owner = {
 				has_tradition = tr_plentiful_aspiration_3
 			}
 		}
 		modifier = {
 			job_bureaucrat_add = @building_static_jobs
 			job_mortal_initiate_add = @building_static_jobs
-		}
-	}
-	
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner
-			owner = {
-				is_megacorp = yes
-				is_worker_coop_empire = no
-			}
-			owner = {
-				has_tradition = tr_plentiful_aspiration_3
-			}
-		}
-		modifier = {
-			job_manager_add = @building_static_jobs
-		}
-	}
-
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner
-			owner = {
-				is_megacorp = yes
-				is_worker_coop_empire = yes
-			}
-			owner = {
-				has_tradition = tr_plentiful_aspiration_3
-			}
-		}
-		modifier = {
-			job_steward_add = @building_static_jobs
 		}
 	}
 
@@ -1950,7 +1735,7 @@ building_sacrificial_temple_3 = {
 			owner.federation = { has_federation_perk = all_the_priests_2 }
 			owner = {				has_tradition = tr_plentiful_aspiration_3			}
 		}
-		job_high_priest_add = @building_static_jobs
+		job_politician_add = @building_static_jobs
 	}
 	
 	prerequisites = {
@@ -2027,41 +1812,25 @@ building_galactic_memorial_1 = {
 		planet_bureaucrats_upkeep_mult = -0.05
 	}
 
+	# Homogeneity Tenet - Non Gestalt
 	triggered_planet_modifier = {
 		potential = {
-			exists = owner
-			owner = {
-				is_regular_empire = yes
+			owner? = {
+				is_gestalt = no
+				has_active_tenet = tenet_homogeneity
 			}
 		}
-		planet_civilians_unity_produces_add = 0.1
-		planet_civilians_consumer_goods_upkeep_add = 0.1
+		founder_species_growth_mult = 1
+		mult = owner.modifier:non_gestalt_memorials_species_growth_mult
 	}
 
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner
-			owner = {
-				is_gestalt = yes
-			}
-		}
-		planet_maintenance_drones_unity_produces_add = 0.1
-		planet_maintenance_drones_trade_produces_add = 0.1
-		planet_maintenance_drones_minerals_upkeep_add = 0.2
+	inline_script = {
+		script = jobs/culture_workers_add
+		COUNT = @building_static_jobs_low
 	}
 
 	triggered_desc = {
 		text = building_autochthon_monument_effect
-	}
-
-	triggered_desc = {
-		trigger = {
-			exists = owner
-			owner = {
-				is_regular_empire = yes
-			}
-		}
-		text = job_civilian_ethics_effect
 	}
 
 	prerequisites = {
@@ -2175,41 +1944,25 @@ building_galactic_memorial_2 = {
 		planet_bureaucrats_upkeep_mult = -0.10
 	}
 
+	# Homogeneity Tenet - Non Gestalt
 	triggered_planet_modifier = {
 		potential = {
-			exists = owner
 			owner = {
-				is_regular_empire = yes
+				is_gestalt = no
+				has_active_tenet = tenet_homogeneity
 			}
 		}
-		planet_civilians_unity_produces_add = 0.5
-		planet_civilians_consumer_goods_upkeep_add = 0.25
+		founder_species_growth_mult = 1
+		mult = owner.modifier:non_gestalt_memorials_species_growth_mult
 	}
 
-		triggered_planet_modifier = {
-		potential = {
-			exists = owner
-			owner = {
-				is_gestalt = yes
-			}
-		}
-		planet_maintenance_drones_unity_produces_add = 0.1
-		planet_maintenance_drones_trade_produces_add = 0.1
-		planet_maintenance_drones_minerals_upkeep_add = 0.2
+	inline_script = {
+		script = jobs/culture_workers_add
+		COUNT = @building_static_jobs
 	}
 
 	triggered_desc = {
 		text = building_heritage_site_effect
-	}
-
-	triggered_desc = {
-		trigger = {
-			exists = owner
-			owner = {
-				is_regular_empire = yes
-			}
-		}
-		text = job_civilian_ethics_effect
 	}
 
 	prerequisites = {
@@ -2320,41 +2073,25 @@ building_galactic_memorial_3 = {
 		planet_bureaucrats_upkeep_mult = -0.15
 	}
 
+	# Homogeneity Tenet - Non Gestalt
 	triggered_planet_modifier = {
 		potential = {
-			exists = owner
 			owner = {
-				is_regular_empire = yes
+				is_gestalt = no
+				has_active_tenet = tenet_homogeneity
 			}
 		}
-		planet_civilians_unity_produces_add = 0.1
-		planet_civilians_consumer_goods_upkeep_add = 0.1
+		founder_species_growth_mult = 1
+		mult = owner.modifier:non_gestalt_memorials_species_growth_mult
 	}
 
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner
-			owner = {
-				is_gestalt = yes
-			}
-		}
-		planet_maintenance_drones_unity_produces_add = 0.1
-		planet_maintenance_drones_trade_produces_add = 0.1
-		planet_maintenance_drones_minerals_upkeep_add = 0.2
+	inline_script = {
+		script = jobs/culture_workers_add
+		COUNT = @building_static_jobs_medium
 	}
 
 	triggered_desc = {
 		text = building_hypercomms_forum_effect
-	}
-
-	triggered_desc = {
-		trigger = {
-			exists = owner
-			owner = {
-				is_regular_empire = yes
-			}
-		}
-		text = job_civilian_ethics_effect
 	}
 
 	prerequisites = {
@@ -2414,8 +2151,7 @@ building_simulation_1 = {
 		NOT = { has_modifier = slave_colony }
 		owner = {
 			is_machine_empire = yes
-			is_memorialist_empire = no
-			is_entropy_drinkers_empire = no
+			can_have_default_memorial = yes
 		}
 	}
 
@@ -2426,8 +2162,7 @@ building_simulation_1 = {
 			owner = {
 				OR = {
 					is_machine_empire = no
-					is_memorialist_empire = yes
-					is_entropy_drinkers_empire = yes
+					can_have_default_memorial = no
 				}
 			}
 		}
@@ -2451,9 +2186,11 @@ building_simulation_1 = {
 
 	planet_modifier = {
 		planet_jobs_unity_produces_mult = 0.05
-		planet_maintenance_drones_unity_produces_add = 0.1
-		planet_maintenance_drones_trade_produces_add = 0.1
-		planet_maintenance_drones_minerals_upkeep_add = 0.2
+	}
+
+	inline_script = {
+		script = jobs/culture_workers_add
+		COUNT = @building_static_jobs_low
 	}
 
 	triggered_desc = {
@@ -2477,8 +2214,7 @@ building_simulation_1 = {
 
 	show_tech_unlock_if = {
 		is_machine_empire = yes
-		is_memorialist_empire = no
-		is_entropy_drinkers_empire = no
+		can_have_default_memorial = yes
 	}
 
 	ai_resource_production = {
@@ -2507,8 +2243,7 @@ building_simulation_2 = {
 		NOT = { has_modifier = slave_colony }
 		owner = {
 			is_machine_empire = yes
-			is_memorialist_empire = no
-			is_entropy_drinkers_empire = no
+			can_have_default_memorial = yes
 		}
 	}
 
@@ -2523,8 +2258,7 @@ building_simulation_2 = {
 			owner = {
 				OR = {
 					is_machine_empire = no
-					is_memorialist_empire = yes
-					is_entropy_drinkers_empire = yes
+					can_have_default_memorial = no
 				}
 			}
 		}
@@ -2559,9 +2293,11 @@ building_simulation_2 = {
 
 	planet_modifier = {
 		planet_jobs_unity_produces_mult = 0.10
-		planet_maintenance_drones_unity_produces_add = 0.1
-		planet_maintenance_drones_trade_produces_add = 0.1
-		planet_maintenance_drones_minerals_upkeep_add = 0.2
+	}
+
+	inline_script = {
+		script = jobs/culture_workers_add
+		COUNT = @building_static_jobs
 	}
 
 	triggered_desc = {
@@ -2574,8 +2310,7 @@ building_simulation_2 = {
 
 	show_tech_unlock_if = {
 		is_machine_empire = yes
-		is_memorialist_empire = no
-		is_entropy_drinkers_empire = no
+		can_have_default_memorial = yes
 	}
 
 	ai_resource_production = {
@@ -2603,8 +2338,7 @@ building_simulation_3 = {
 		NOT = { has_modifier = slave_colony }
 		owner = {
 			is_machine_empire = yes
-			is_memorialist_empire = no
-			is_entropy_drinkers_empire = no
+			can_have_default_memorial = yes
 		}
 	}
 
@@ -2619,8 +2353,7 @@ building_simulation_3 = {
 			owner = {
 				OR = {
 					is_machine_empire = no
-					is_memorialist_empire = yes
-					is_entropy_drinkers_empire = yes
+					can_have_default_memorial = no
 				}
 			}
 		}
@@ -2655,9 +2388,11 @@ building_simulation_3 = {
 
 	planet_modifier = {
 		planet_jobs_unity_produces_mult = 0.15
-		planet_maintenance_drones_unity_produces_add = 0.1
-		planet_maintenance_drones_trade_produces_add = 0.1
-		planet_maintenance_drones_minerals_upkeep_add = 0.2
+	}
+
+	inline_script = {
+		script = jobs/culture_workers_add
+		COUNT = @building_static_jobs_medium
 	}
 
 	prerequisites = {
@@ -2671,8 +2406,7 @@ building_simulation_3 = {
 
 	show_tech_unlock_if = {
 		is_machine_empire = yes
-		is_memorialist_empire = no
-		is_entropy_drinkers_empire = no
+		can_have_default_memorial = yes
 	}
 }
 
@@ -2696,8 +2430,7 @@ building_corporate_monument = {
 		NOT = { has_modifier = slave_colony }
 		owner = {
 			is_megacorp = yes
-			is_memorialist_empire = no
-			is_entropy_drinkers_empire = no
+			can_have_default_memorial = yes
 		}
 	}
 
@@ -2708,8 +2441,7 @@ building_corporate_monument = {
 			owner = {
 				OR = {
 					is_megacorp = no
-					is_memorialist_empire = yes
-					is_entropy_drinkers_empire = yes
+					can_have_default_memorial = no
 				}
 			}
 		}
@@ -2744,16 +2476,26 @@ building_corporate_monument = {
 
 	planet_modifier = {
 		planet_jobs_unity_produces_mult = 0.05
-		planet_civilians_unity_produces_add = 0.1
-		planet_civilians_consumer_goods_upkeep_add = 0.1
+	}
+
+	inline_script = {
+		script = jobs/culture_workers_add
+		COUNT = @building_static_jobs_low
+	}
+
+	# Homogeneity Tenet - Non Gestalt
+	triggered_planet_modifier = {
+		potential = {
+			owner = {
+				has_active_tenet = tenet_homogeneity
+			}
+		}
+		founder_species_growth_mult = 1
+		mult = owner.modifier:non_gestalt_memorials_species_growth_mult
 	}
 
 	triggered_desc = {
 		text = building_autochthon_monument_effect
-	}
-
-	triggered_desc = {
-		text = job_civilian_ethics_effect
 	}
 
 	prerequisites = {
@@ -2762,8 +2504,7 @@ building_corporate_monument = {
 
 	show_tech_unlock_if = {
 		is_megacorp = yes
-		is_memorialist_empire = no
-		is_entropy_drinkers_empire = no
+		can_have_default_memorial = yes
 	}
 
 	ai_resource_production = {
@@ -2791,8 +2532,7 @@ building_corporate_site = {
 		NOT = { has_modifier = slave_colony }
 		owner = {
 			is_megacorp = yes
-			is_memorialist_empire = no
-			is_entropy_drinkers_empire = no
+			can_have_default_memorial = yes
 		}
 	}
 
@@ -2807,8 +2547,7 @@ building_corporate_site = {
 			owner = {
 				OR = {
 					is_megacorp = no
-					is_memorialist_empire = yes
-					is_entropy_drinkers_empire = yes
+					can_have_default_memorial = no
 				}
 			}
 		}
@@ -2843,16 +2582,26 @@ building_corporate_site = {
 
 	planet_modifier = {
 		planet_jobs_unity_produces_mult = 0.10
-		planet_civilians_unity_produces_add = 0.1
-		planet_civilians_consumer_goods_upkeep_add = 0.1
+	}
+
+	inline_script = {
+		script = jobs/culture_workers_add
+		COUNT = @building_static_jobs
+	}
+
+	# Homogeneity Tenet - Non Gestalt
+	triggered_planet_modifier = {
+		potential = {
+			owner = {
+				has_active_tenet = tenet_homogeneity
+			}
+		}
+		founder_species_growth_mult = 1
+		mult = owner.modifier:non_gestalt_memorials_species_growth_mult
 	}
 
 	triggered_desc = {
 		text = building_heritage_site_effect
-	}
-
-	triggered_desc = {
-		text = job_civilian_ethics_effect
 	}
 
 	prerequisites = {
@@ -2861,8 +2610,7 @@ building_corporate_site = {
 
 	show_tech_unlock_if = {
 		is_megacorp = yes
-		is_memorialist_empire = no
-		is_entropy_drinkers_empire = no
+		can_have_default_memorial = yes
 	}
 
 	ai_resource_production = {
@@ -2890,8 +2638,7 @@ building_corporate_forum = {
 		NOT = { has_modifier = slave_colony }
 		owner = {
 			is_megacorp = yes
-			is_memorialist_empire = no
-			is_entropy_drinkers_empire = no
+			can_have_default_memorial = yes
 		}
 	}
 
@@ -2906,8 +2653,7 @@ building_corporate_forum = {
 			owner = {
 				OR = {
 					is_megacorp = no
-					is_memorialist_empire = yes
-					is_entropy_drinkers_empire = yes
+					can_have_default_memorial = no
 				}
 			}
 		}
@@ -2942,16 +2688,26 @@ building_corporate_forum = {
 
 	planet_modifier = {
 		planet_jobs_unity_produces_mult = 0.15
-		planet_civilians_unity_produces_add = 0.1
-		planet_civilians_consumer_goods_upkeep_add = 0.1
+	}
+
+	inline_script = {
+		script = jobs/culture_workers_add
+		COUNT = @building_static_jobs_medium
+	}
+
+	# Homogeneity Tenet - Non Gestalt
+	triggered_planet_modifier = {
+		potential = {
+			owner = {
+				has_active_tenet = tenet_homogeneity
+			}
+		}
+		founder_species_growth_mult = 1
+		mult = owner.modifier:non_gestalt_memorials_species_growth_mult
 	}
 
 	triggered_desc = {
 		text = building_hypercomms_forum_effect
-	}
-
-	triggered_desc = {
-		text = job_civilian_ethics_effect
 	}
 
 	prerequisites = {
@@ -2964,8 +2720,7 @@ building_corporate_forum = {
 
 	show_tech_unlock_if = {
 		is_megacorp = yes
-		is_memorialist_empire = no
-		is_entropy_drinkers_empire = no
+		can_have_default_memorial = yes
 	}
 }
 
@@ -2987,8 +2742,7 @@ building_sensorium_1 = {
 		NOT = { has_modifier = slave_colony }
 		owner = {
 			is_hive_empire = yes
-			is_memorialist_empire = no
-			is_entropy_drinkers_empire = no
+			can_have_default_memorial = yes
 			is_wilderness_empire = no # see 'building_avatar_chamber_1'
 		}
 	}
@@ -2999,8 +2753,7 @@ building_sensorium_1 = {
 			owner = {
 				OR = {
 					is_hive_empire = no
-					is_memorialist_empire = yes
-					is_entropy_drinkers_empire = yes
+					can_have_default_memorial = no
 				}
 			}
 		}
@@ -3035,9 +2788,11 @@ building_sensorium_1 = {
 
 	planet_modifier = {
 		planet_jobs_unity_produces_mult = 0.05
-		planet_maintenance_drones_unity_produces_add = 0.1
-		planet_maintenance_drones_trade_produces_add = 0.1
-		planet_maintenance_drones_minerals_upkeep_add = 0.2
+	}
+
+	inline_script = {
+		script = jobs/culture_workers_add
+		COUNT = @building_static_jobs_low
 	}
 
 	triggered_desc = {
@@ -3049,8 +2804,7 @@ building_sensorium_1 = {
 	}
 	show_tech_unlock_if = {
 		is_hive_empire = yes
-		is_memorialist_empire = no
-		is_entropy_drinkers_empire = no
+		can_have_default_memorial = yes
 	}
 
 	ai_resource_production = {
@@ -3078,8 +2832,7 @@ building_sensorium_2 = {
 		NOT = { has_modifier = slave_colony }
 		owner = {
 			is_hive_empire = yes
-			is_memorialist_empire = no
-			is_entropy_drinkers_empire = no
+			can_have_default_memorial = yes
 			is_wilderness_empire = no # see 'building_avatar_chamber_2'
 		}
 	}
@@ -3093,8 +2846,7 @@ building_sensorium_2 = {
 			owner = {
 				OR = {
 					is_hive_empire = no
-					is_memorialist_empire = yes
-					is_entropy_drinkers_empire = yes
+					can_have_default_memorial = no
 					is_wilderness_empire = yes
 				}
 			}
@@ -3117,8 +2869,7 @@ building_sensorium_2 = {
 	}
 	show_tech_unlock_if = {
 		is_hive_empire = yes
-		is_memorialist_empire = no
-		is_entropy_drinkers_empire = no
+		can_have_default_memorial = yes
 	}
 
 	resources = {
@@ -3139,9 +2890,11 @@ building_sensorium_2 = {
 
 	planet_modifier = {
 		planet_jobs_unity_produces_mult = 0.10
-		planet_maintenance_drones_unity_produces_add = 0.1
-		planet_maintenance_drones_trade_produces_add = 0.1
-		planet_maintenance_drones_minerals_upkeep_add = 0.2
+	}
+
+	inline_script = {
+		script = jobs/culture_workers_add
+		COUNT = @building_static_jobs
 	}
 
 	triggered_desc = {
@@ -3173,8 +2926,7 @@ building_sensorium_3 = {
 		NOT = { has_modifier = slave_colony }
 		owner = {
 			is_hive_empire = yes
-			is_memorialist_empire = no
-			is_entropy_drinkers_empire = no
+			can_have_default_memorial = yes
 			is_wilderness_empire = no # see 'building_avatar_chamber_3'
 		}
 	}
@@ -3188,8 +2940,7 @@ building_sensorium_3 = {
 			owner = {
 				OR = {
 					is_hive_empire = no
-					is_memorialist_empire = yes
-					is_entropy_drinkers_empire = yes
+					can_have_default_memorial = no
 					is_wilderness_empire = yes
 				}
 			}
@@ -3208,9 +2959,8 @@ building_sensorium_3 = {
 	}
 	show_tech_unlock_if = {
 		is_hive_empire = yes
-		is_memorialist_empire = no
 		is_wilderness_empire = no
-		is_entropy_drinkers_empire = no
+		can_have_default_memorial = yes
 	}
 
 	resources = {
@@ -3231,9 +2981,11 @@ building_sensorium_3 = {
 
 	planet_modifier = {
 		planet_jobs_unity_produces_mult = 0.15
-		planet_maintenance_drones_unity_produces_add = 0.1
-		planet_maintenance_drones_trade_produces_add = 0.1
-		planet_maintenance_drones_minerals_upkeep_add = 0.2
+	}
+
+	inline_script = {
+		script = jobs/culture_workers_add
+		COUNT = @building_static_jobs_medium
 	}
 
 	ai_resource_production = {

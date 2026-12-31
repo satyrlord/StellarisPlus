@@ -1,4 +1,4 @@
-﻿### Proto-Germanic
+### Proto-Germanic
 cybrxkhan_real_protogermanic = {
 	category = "Humanoid"
 
@@ -238,7 +238,7 @@ cybrxkhan_real_protogermanic = {
 			}
 		}
 
-		pc_savanna = {
+		pc_savannah = {
 			names = {
 				"Sumarahaimaz" "Threskwathluz" "Morahraukaz" 
 			}

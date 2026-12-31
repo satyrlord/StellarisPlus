@@ -1,4 +1,4 @@
-﻿### Finnish
+### Finnish
 ### Creddits to qweytr who compiled the names here
 
 cybrxkhan_real_finnish = {
@@ -77,7 +77,7 @@ cybrxkhan_real_finnish = {
 		military_station_large = {}	
 	}
 	
-	Fleet_names = {
+	fleet_names = {
 		sequential_name = HUMAN99_REAL_FINNISH_QWEYTR_xxFLEETNAMES_ORD
 	}
 

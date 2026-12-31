@@ -1,4 +1,4 @@
-﻿### Fantasy Guanche
+### Fantasy Guanche
 ### Names thrown into a markov generator
 
 cybrxkhan_handmade_guanche = {	
@@ -54,7 +54,7 @@ cybrxkhan_handmade_guanche = {
 		military_station_large = {}	
 	}
 	
-	Fleet_names = {
+	fleet_names = {
 		random_names = {
 			"Magomo Skyriders" "Zahafía Skyriders" "Atguadaza Skyriders" "Chafayec Skyriders" "Jarquia Skyriders" "Tiña Icomo Skyriders" "Guañatimaga Skyriders" "Magomeñe Skyriders" "Beñeste Skyriders" "Hadazet Skyriders" "Güíman Skyriders" "Queró Skyriders" "Mahaxi Skyriders" 
 		}

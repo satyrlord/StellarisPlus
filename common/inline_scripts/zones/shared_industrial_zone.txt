@@ -1,17 +1,15 @@
-# OVERRIDE: vanilla 4.5 copy; only zone_building_slots_add uses @BPV_ZONE_SLOT (BPVR More Building Slots).
+# OVERRIDE: vanilla 4.6.2 copy; only zone_building_slots_add uses @BPV_ZONE_SLOT (BPVR More Building Slots).
 icon = GFX_district_specialization_industrial
 base_buildtime = @zone_buildtime
 potential = { # planet scope
-	exists = owner
-	owner = {
+	owner? = {
 		country_uses_consumer_goods = yes
 	}
 }
 
 unlock = { # planet scope
 	hidden_trigger = {
-		exists = owner
-		owner = {
+		owner? = {
 			country_uses_consumer_goods = yes
 		}
 	}
@@ -61,3 +59,11 @@ ai_resource_production = {
 
 ai_weight_coefficient = 1.1
 ai_priority = 8
+
+convert_to = {
+	zone_foundry
+	zone_foundry_arcology
+	zone_foundry_ring_world
+	zone_foundry_nexus
+	zone_foundry_hive
+}

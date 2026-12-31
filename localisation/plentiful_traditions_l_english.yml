@@ -320,7 +320,6 @@ plentiful_traditions_partial_terraforming_effects_short:1 "Gives extra £food §
 tradition_plentiful_faith:0 "Faith"
 tradition_plentiful_faith_desc:0 "Our faith is what brings us further ahead. The truth is out there, and we must strive to follow the right path."
 tr_plentiful_faith_adopt:0 "Faith Traditions"
-tr_plentiful_faith_adopt_desc:0 "$tradition_plentiful_faith_desc$\n\n$tr_plentiful_faith_adopt_effect$\n\n$tr_plentiful_faith_finish_effect$"
 tr_plentiful_faith_adopt_desc:0 "£happiness §Y$MOD_POP_HAPPINESS$§! is increased by §G+5%§! and §Y$MOD_PLANET_STABILITY_ADD$§! is increased by §G5§! for §Y10§! years, for £pop  Pops of recently conquered planets."
 
 tr_plentiful_faith_finish:0 "Faith Traditions Finished"
@@ -472,7 +471,6 @@ tech_plentiful_traditions_orbital_r_s:0 "Refinery Station"
 tech_plentiful_traditions_orbital_r_s_desc:0 "In this ore processing plant, essential measures are carried out to transform ore into alloys."
 
 edict_plentiful_traditions_malicious_intent:0 "Malicious Intent"
-edict_plentiful_traditions_malicious_intent_desc:1 "This Edict increases our resolve with which we will reveal the weakness of our greatest enemies."
 edict_plentiful_traditions_malicious_intent_desc:1 "This Edict increases our resolve with which we will reveal the weakness of our greatest enemies."
 
 building_plentiful_traditions_advanced_slave_processing:0 "Advanced Slave Processing Facility"
@@ -1897,7 +1895,6 @@ mod_planet_livestock_energy_produces_mult:0 "£energy£ $energy$ from £job_live
 mod_planet_livestock_minerals_produces_add:0 "£minerals£ $minerals$ from £job_livestock£ §Y$job_livestock_plural$§!"
 mod_planet_livestock_minerals_produces_mult:0 "£minerals£ $minerals$ from £job_livestock£ §Y$job_livestock_plural$§!"
 mod_planet_livestock_food_produces_mult:0 "£food£ $food$ from £job_livestock£ §Y$job_livestock_plural$§!"
-mod_planet_jobs_organic_battery_energy_produces_add:0 "£energy£ $energy$ from £job_organic_battery£ §Y$jobs_organic_battery_plural$§!"
 mod_planet_jobs_organic_battery_energy_produces_mult:0 "£energy£ $energy$ from £job_organic_battery£ §Y$job_organic_battery_plural$§!"
 mod_planet_jobs_organic_battery_minerals_produces_add:0 "£minerals£ $minerals$ from £job_organic_battery£ §Y$jobs_organic_battery_plural$§!"
 mod_planet_jobs_organic_battery_minerals_produces_mult:0 "£minerals£ $minerals$ from £job_organic_battery£ §Y$jobs_organic_battery_plural$§!"
@@ -2239,7 +2236,6 @@ agenda_tr_plentiful_transformation_finish_desc: "$council_agenda_agenda_tr_plent
 ################################################################
 
 job_gardener_desc:0 "This pop tends to the gardens, providing unity and stability."
-job_culture_worker_effect_desc:0 "£job_culture_worker£ $job_culture_worker$ jobs"
 job_synapse_drone_effect_desc:0 "£job_synapse_drone£ $job_synapse_drone$ jobs"
 job_coordinator_effect_desc:0 "£job_coordinator£ $job_coordinator$ jobs"
 

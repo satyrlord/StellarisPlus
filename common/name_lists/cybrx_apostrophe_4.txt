@@ -1,4 +1,4 @@
-﻿### Fantasy apostrophe_4
+### Fantasy apostrophe_4
 ### Names all from random name generation at http://www.fantasynamegen.com/ , specifically the Lich names
 ### This is kind of a parody of all those apostrophes in fantasy and sci'fi
 
@@ -50,7 +50,7 @@ cybrxkhan_fantasy_apostrophe_4 = {
 		#outpost_station = {	}
 	}
 	
-	Fleet_names = {
+	fleet_names = {
 		random_names = {
 			"Vham'ghek Hunters" "Vruadodh Hunters" "Czar'qed Hunters" "Zoogziaq Hunters" "Sret'zoz Hunters" "Oldugroz Hunters" "Xhuag'vaghiq Hunters" "Staegvughal Hunters" "Prebzodo Hunters" 
 		}

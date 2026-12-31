@@ -1,4 +1,4 @@
-﻿### Dungeons and Dragons kobold
+### Dungeons and Dragons kobold
 ### Names all from random name generation at http://fantasynamegenerators.com/
 
 cybrxkhan_dd_kobold = {	
@@ -54,7 +54,7 @@ cybrxkhan_dd_kobold = {
 		military_station_large = {}	
 	}
 	
-	Fleet_names = {
+	fleet_names = {
 		random_names = {
 			"Ovne Navy" "Mogro Navy" "Arka Navy" "Vegs Navy" "Zim Navy" "Nalu Navy" "Kukego Navy" "Agudit Navy" 
 		}

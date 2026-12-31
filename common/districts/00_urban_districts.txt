@@ -196,7 +196,7 @@ district_city = {
 		}
 		modifier = {
 			planet_housing_add = 100
-			job_alloy_drone_add = 100
+			job_fabricator_add = 100
 		}
 	}
 
@@ -248,7 +248,7 @@ district_city = {
 		}
 		modifier = {
 			planet_housing_add = 100
-			job_alloy_drone_add = 100
+			job_fabricator_add = 100
 		}
 	}
 
@@ -984,7 +984,7 @@ district_prison = {
 		}
 		modifier = {
 			planet_housing_add = 100
-			job_alloy_drone_add = 100
+			job_fabricator_add = 100
 		}
 	}
 
@@ -1036,7 +1036,7 @@ district_prison = {
 		}
 		modifier = {
 			planet_housing_add = 100
-			job_alloy_drone_add = 100
+			job_fabricator_add = 100
 		}
 	}
 
@@ -1209,7 +1209,7 @@ district_slave = {
 		}
 		modifier = {
 			planet_housing_add = 100
-			job_alloy_drone_add = 100
+			job_fabricator_add = 100
 		}
 	}
 
@@ -1261,7 +1261,7 @@ district_slave = {
 		}
 		modifier = {
 			planet_housing_add = 100
-			job_alloy_drone_add = 100
+			job_fabricator_add = 100
 		}
 	}
 
@@ -1398,7 +1398,7 @@ district_hive = {
 			owner = { has_technology = tech_housing_2 }
 		}
 		modifier = {
-			planet_housing_add = 100
+			planet_housing_add = 200
 		}
 	}
 
@@ -1443,7 +1443,7 @@ district_hive = {
 		}
 		modifier = {
 			planet_housing_add = 100
-			job_alloy_drone_add = 100
+			job_fabricator_add = 100
 		}
 	}
 
@@ -1495,7 +1495,7 @@ district_hive = {
 		}
 		modifier = {
 			planet_housing_add = 100
-			job_alloy_drone_add = 100
+			job_fabricator_add = 100
 		}
 	}
 
@@ -1627,7 +1627,7 @@ district_hive_1 = {
 		}
 		modifier = {
 			planet_housing_add = 100
-			job_alloy_drone_add = 100
+			job_fabricator_add = 100
 		}
 	}
 
@@ -1679,7 +1679,7 @@ district_hive_1 = {
 		}
 		modifier = {
 			planet_housing_add = 100
-			job_alloy_drone_add = 100
+			job_fabricator_add = 100
 		}
 	}
 
@@ -1811,7 +1811,7 @@ district_hive_2 = {
 		}
 		modifier = {
 			planet_housing_add = 100
-			job_alloy_drone_add = 100
+			job_fabricator_add = 100
 		}
 	}
 
@@ -1863,7 +1863,7 @@ district_hive_2 = {
 		}
 		modifier = {
 			planet_housing_add = 100
-			job_alloy_drone_add = 100
+			job_fabricator_add = 100
 		}
 	}
 
@@ -1995,7 +1995,7 @@ district_hive_3 = {
 		}
 		modifier = {
 			planet_housing_add = 100
-			job_alloy_drone_add = 100
+			job_fabricator_add = 100
 		}
 	}
 
@@ -2047,7 +2047,7 @@ district_hive_3 = {
 		}
 		modifier = {
 			planet_housing_add = 100
-			job_alloy_drone_add = 100
+			job_fabricator_add = 100
 		}
 	}
 
@@ -2173,7 +2173,7 @@ district_nexus = {
 			owner = { has_technology = tech_housing_2 }
 		}
 		modifier = {
-			planet_housing_add = 100
+			planet_housing_add = 200
 		}
 	}
 
@@ -2219,7 +2219,7 @@ district_nexus = {
 		}
 		modifier = {
 			planet_housing_add = 100
-			job_alloy_drone_add = 100
+			job_fabricator_add = 100
 		}
 	}
 
@@ -2271,7 +2271,7 @@ district_nexus = {
 		}
 		modifier = {
 			planet_housing_add = 100
-			job_alloy_drone_add = 100
+			job_fabricator_add = 100
 		}
 	}
 
@@ -2408,7 +2408,7 @@ district_nexus_1 = {
 		}
 		modifier = {
 			planet_housing_add = 100
-			job_alloy_drone_add = 100
+			job_fabricator_add = 100
 		}
 	}
 
@@ -2460,7 +2460,7 @@ district_nexus_1 = {
 		}
 		modifier = {
 			planet_housing_add = 100
-			job_alloy_drone_add = 100
+			job_fabricator_add = 100
 		}
 	}
 
@@ -2598,7 +2598,7 @@ district_nexus_2 = {
 		}
 		modifier = {
 			planet_housing_add = 100
-			job_alloy_drone_add = 100
+			job_fabricator_add = 100
 		}
 	}
 
@@ -2650,7 +2650,7 @@ district_nexus_2 = {
 		}
 		modifier = {
 			planet_housing_add = 100
-			job_alloy_drone_add = 100
+			job_fabricator_add = 100
 		}
 	}
 
@@ -2787,7 +2787,7 @@ district_nexus_3 = {
 		}
 		modifier = {
 			planet_housing_add = 100
-			job_alloy_drone_add = 100
+			job_fabricator_add = 100
 		}
 	}
 
@@ -2839,7 +2839,7 @@ district_nexus_3 = {
 		}
 		modifier = {
 			planet_housing_add = 100
-			job_alloy_drone_add = 100
+			job_fabricator_add = 100
 		}
 	}
 
@@ -2943,7 +2943,7 @@ district_prison_industrial = {
 		}
 		modifier = {
 			planet_housing_add = 100
-			job_alloy_drone_add = 100
+			job_fabricator_add = 100
 		}
 	}
 
@@ -2995,7 +2995,7 @@ district_prison_industrial = {
 		}
 		modifier = {
 			planet_housing_add = 100
-			job_alloy_drone_add = 100
+			job_fabricator_add = 100
 		}
 	}
 
@@ -3101,7 +3101,7 @@ district_battle_thrall = {
 		}
 		modifier = {
 			planet_housing_add = 100
-			job_alloy_drone_add = 100
+			job_fabricator_add = 100
 		}
 	}
 
@@ -3153,7 +3153,7 @@ district_battle_thrall = {
 		}
 		modifier = {
 			planet_housing_add = 100
-			job_alloy_drone_add = 100
+			job_fabricator_add = 100
 		}
 	}
 
@@ -3290,7 +3290,7 @@ district_srw_commercial = {
 		}
 		modifier = {
 			planet_housing_add = 100
-			job_alloy_drone_add = 100
+			job_fabricator_add = 100
 		}
 	}
 
@@ -3342,7 +3342,7 @@ district_srw_commercial = {
 		}
 		modifier = {
 			planet_housing_add = 100
-			job_alloy_drone_add = 100
+			job_fabricator_add = 100
 		}
 	}
 

@@ -307,7 +307,7 @@ building_plentiful_traditions_trading_terminal = {
 			owner = { is_hive_empire = yes }
 		}
 		modifier = {
-			job_synapse_drone_add = 100
+			job_coordinator_add = 100
 			job_technician_drone_add = 500
 			planet_jobs_energy_produces_mult = 0.05
 		}
@@ -401,7 +401,7 @@ building_plentiful_traditions_advanced_trading_terminal = {
 			owner = { is_hive_empire = yes }
 		}
 		modifier = {
-			job_synapse_drone_add = 200
+			job_coordinator_add = 200
 			job_technician_drone_add = 1000
 			planet_jobs_energy_produces_mult = 0.10
 		}
@@ -486,7 +486,7 @@ building_plentiful_traditions_trading_depot = {
 		}
 		modifier = {
 			job_technician_drone_add = 500
-			job_synapse_drone_add = 100
+			job_coordinator_add = 100
 		}
 	}
 
@@ -575,32 +575,10 @@ building_plentiful_traditions_pillar_of_affliction = {
 			owner = {
 				is_regular_empire = yes
 				is_fallen_empire_spiritualist = no
-				OR = {
-					is_anglers_empire = no
-					AND = {
-						is_anglers_empire = yes
-						NOT = { PREV = { planet = { is_wet = yes } } }
-					}
-				}
 			}
 		}
 		modifier = {
 			job_farmer_add = 500
-		}
-	}
-
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner
-			owner = {
-				is_regular_empire = yes
-				is_fallen_empire_spiritualist = no
-				is_anglers_empire = yes
-				PREV = { planet = { is_wet = yes } }
-			}
-		}
-		modifier = {
-			job_angler_add = 500
 		}
 	}
 
@@ -691,32 +669,10 @@ building_plentiful_traditions_advanced_pillar_of_affliction = {
 			owner = {
 				is_regular_empire = yes
 				is_fallen_empire_spiritualist = no
-				OR = {
-					is_anglers_empire = no
-					AND = {
-						is_anglers_empire = yes
-						NOT = { PREV = { planet = { is_wet = yes } } }
-					}
-				}
 			}
 		}
 		modifier = {
 			job_farmer_add = 1000
-		}
-	}
-
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner
-			owner = {
-				is_regular_empire = yes
-				is_fallen_empire_spiritualist = no
-				is_anglers_empire = yes
-				PREV = { planet = { is_wet = yes } }
-			}
-		}
-		modifier = {
-			job_angler_add = 1000
 		}
 	}
 
@@ -1132,7 +1088,7 @@ building_plentiful_traditions_obelisk2 = {
 			owner = { is_gestalt = yes }
 		}
 		modifier = {
-			job_technician_drone_add = 5
+			job_technician_drone_add = 500
 		}
 	}
 	
@@ -2158,7 +2114,7 @@ building_plentiful_traditions_house_of_prayer = {
 			owner = { is_hive_empire = yes }
 		}
 		modifier = {
-			job_synapse_drone_add = 500
+			job_coordinator_add = 500
 		}
 	}
 	triggered_planet_modifier = {
@@ -3195,9 +3151,9 @@ simple_traditions_galactic_university = {
 	icon = simple_traditions_university
 
 	planet_modifier = {
-		job_bureaucrat_add = 1
-		job_head_researcher_add = 1
-		job_culture_worker_add = 2
+		job_bureaucrat_add = 100
+		job_politician_add = 100
+		job_culture_worker_add = 200
 	}
 	on_built = {
 		owner = {
@@ -3260,9 +3216,8 @@ simple_traditions_galactic_university_megacorp = {
 	icon = simple_traditions_university
 
 	planet_modifier = {
-		job_executive_add = 1
-		job_head_researcher_add = 1
-		job_manager_add = 2
+		job_politician_add = 200
+		job_bureaucrat_add = 200
 	}
 	on_built = {
 		owner = {
@@ -3325,10 +3280,10 @@ simple_traditions_galactic_university_hive = {
 	icon = simple_traditions_university
 
 	planet_modifier = {
-		job_synapse_drone_add = 2
-		job_brain_drone_physicist_add = 1
-		job_brain_drone_biologist_add = 1
-		job_maintenance_drone_add = 2
+		job_coordinator_add = 200
+		job_calculator_physicist_add = 100
+		job_calculator_biologist_add = 100
+		job_maintenance_drone_add = 200
 	}
 	on_built = {
 		owner = {
@@ -3391,10 +3346,10 @@ simple_traditions_galactic_university_machine = {
 	icon = simple_traditions_university_machine
 
 	planet_modifier = {
-		job_coordinator_add = 1
-		job_calculator_physicist_add = 1
-		job_calculator_biologist_add = 1
-		job_evaluator_add = 2
+		job_coordinator_add = 100
+		job_calculator_physicist_add = 100
+		job_calculator_biologist_add = 100
+		job_evaluator_add = 200
 	}
 	on_built = {
 		owner = {

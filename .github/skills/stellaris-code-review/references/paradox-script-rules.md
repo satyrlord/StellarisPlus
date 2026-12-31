@@ -44,7 +44,7 @@ Common block families by context:
 | Traditions | modifier, possible, on_enabled, tradition_swap, ai_weight |
 | Edicts | potential, allow, modifier, resources (upkeep), ai_weight |
 | Policies | option sub-blocks with policy_flags, modifier, ai_weight |
-| Zones | potential, unlock, resources, zone_sets, include, inline_script, ai_priority |
+| Zones | potential, unlock, resources, zone_sets, included_buildings, inline_script, ai_priority |
 | Scripted triggers | Named block with conditions only (no effects) |
 | Scripted effects | Named block with effects only (may contain trigger sub-blocks via `limit`) |
 | On actions | events = { ... } list |

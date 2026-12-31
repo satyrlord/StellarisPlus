@@ -1,5 +1,70 @@
 # StellarisPlus -- Changelog
 
+Date: 2026-12-31
+
+- Stellaris 4.6.2 compatibility: every same-path file and `zz_sp_` override whose vanilla file changed after 4.5.2 was compared with 4.6.2.
+  - Zones: 4.6 renamed the zone keyword `include` to `included_buildings`; updated in `common/zones/zz_sp_zones.txt` and two
+    `common/inline_scripts/more_zones/` scripts (6 places). Stale zone blocks were rebased: nomad alloy costs, `convert_to` lists, the `polytechnic`
+    set on the three research zones, and the arkship weapon zones (soldier alloy upkeep 0.15 to 0.25, new 0.15 rare-resource upkeep, weapon damage
+    per soldier 0.05 to vanilla's 0.01).
+  - `common/inline_scripts/zones/`: 16 `shared_*_zone` scripts re-copied from 4.6.2; the only change is still `zone_building_slots_add = @BPV_ZONE_SLOT`.
+  - Definitions our same-path files hid from vanilla 4.6: the `willpower` resource and `@unplugged_augmentation_center_workforce`.
+  - `common/buildings/08_unity_buildings.txt`, `common/districts/02_rural_districts.txt`, `common/districts/04_ringworld_districts.txt` and
+    `common/strategic_resources/00_strategic_resources.txt`: three-way merge with the 4.6 release of Plentiful Traditions. Our and its additions are kept.
+  - `common/districts/00_urban_districts.txt`: hive and nexus districts give 200 housing from `tech_housing_2`, as in vanilla (was 100).
+  - `common/buildings/01_pop_assembly_buildings.txt`: 4.6 AI weights and the galactic hall growth script. `building_clone_vats` was also repaired:
+    lithoid and infernal empires paid the 500 energy cost twice and lithoids had no regular mineral upkeep. Nomads now pay vanilla's rare resources,
+    and the Vast Slave Procreation discount halves the cost for both diets.
+  - Overrides synced: `organic_battery`, `has_precursor_intro`, `grant_random_fe_building` (`ap_cosmogenesis` and
+    `grant_fe_building` now match vanilla 4.6.2 and were dropped), `slot_food`,
+    `slot_minerals`, and the `planet_soldiers`, `stations` and `planet_telepaths` economic categories.
+  - `common/decisions/00_resource_decisions.txt`: the AI-only luxuries decision uses 4.6's `pop_amount` cost steps, AI weights and Force of Will modifier.
+  - `common/opinion_modifiers/01_personality_opinions.txt`: added the Honorbound Warriors penalty towards absolute pacifists.
+  - `gfx/portraits/asset_selectors/room_textures.txt`: added the 4.6 crusader, nomad, marauder and khan rooms.
+  - `interface/zz_planet_view.gui`: added the `ideology_window` panel, positioned as in UI Overhaul Dynamic 4.6.
+- Runtime log repair, from the first 4.6.2 launch (18,441 `error.log` entries, 17,022 of them from name lists).
+  Confirmed in game: the second launch logged 1,408 entries and the name lists work.
+  - `common/name_lists/`: removed the UTF-8 BOM from all 276 files. 4.6.2 no longer accepts it and read every nested block as its own name list,
+    which also hid the prescripted human empires. `pdx_validate.py` required that BOM; it now reports one as an error.
+  - Name lists: `Fleet_names` is now `fleet_names` (26 files) and `pc_savanna` is now `pc_savannah` (2 files).
+  - `zz_sp_personalities.txt` and `zz_sp_council_agendas.txt`: the missing trigger `has_megacorp` is now `has_megacorp_dlc` (5 places).
+  - `zone_MZ_primal_calling`: its two `resources` blocks are merged under `planet_zones`; the second block overwrote the zone's economic category.
+  - Removed duplicate definitions: four unused `@entries_column*` variables in `interface/topbar_traditions_view.gui` and the four `sl_giant_*`
+    portraits in `sl_earthgiant_portraits.txt`, identical to those in `sl_diamondgiant_portraits.txt`.
+- Second log pass, same day.
+  - `cybrx_diacritics_1`, `cybrx_diacritics_4` and `MACHINE7_CANS`: removed the bare names `C` and `R` (5 entries). They are vanilla localisation
+    keys for number formatting, so the game replaced them with the formula text ("Ship name is too long").
+  - Namelist localisation: added the 6 leader-name keys the log reported as missing (mapping `"the Macabre"` in
+    `media_dd_orc.txt` to `SP_CHR_the_Macabre`), and removed bare `DIG` and `CHAT` ship-name key collisions in
+    `MACHINE6_CANS.txt`.
+- Code review follow-up fixes:
+  - Synced remaining 4.6.2 overrides: `zone_research_physics/society/engineering` (`zones/potential_no_wilderness`
+    and `ai_weight_coefficient = 1.1`), `zone_urban` (`ai_weight_coefficient = 0.15`),
+    `opinion_zealots_vs_materialists` (`is_spiritualist`/`is_materialist`), and `zz_sp_districts.txt`
+    (`district_arcology_housing` 500 alloy cost and `district_ark_city` conversion, `district_arcology_leisure`,
+    `district_mindlink`, and `district_craglands`).
+  - Replaced unworkable 4.x dummy swap-only job modifiers and pre-4.0 unscaled job/housing values across
+    `08_unity_buildings.txt`, `zz_sp_buildings.txt` (including `job_angler_add`, `obelisk2`, and
+    `job_calculator_*_add` on the hive university), `00_urban_districts.txt` and `03_habitat_districts.txt`
+    (`job_alloy_drone_add` to `job_fabricator_add`), `04_ringworld_districts.txt`, and `zz_sp_traditions.txt`
+    (`tr_research_science_director`); removed stale `building_bureaucratic_3` upgrade and
+    `tr_domination_synaptic_extensions` blocks.
+  - Pruned redundant vanilla-identical overrides (`ap_cosmogenesis`, `grant_fe_building`, seven economic
+    categories) and unused `planet_organic_battery`; kept `planet_soldiers` and `planet_telepaths` to protect 4.6
+    inheritance when Guilli's Planet Modifiers loads earlier.
+  - Added the missing Vast Slave Procreation alloy upkeep waiver for infernal empires on `building_clone_vats` in `01_pop_assembly_buildings.txt`.
+  - Updated `sl_earthgiant_portraits.txt` from removed `general`/`admiral` leader classes to `commander`.
+  - Fixed 10 duplicate `d_luxuries_boost_desc` keys in `permanent_decisions_l_english.yml`, Windows-1252 encoding
+    in `Mammalian_New.txt`, CRLF line endings on 29 modified script files, `# OVERRIDE:` headers on `zz_sp_*` and
+    `shared_*_zone.txt` files, and UTF-8/key checks in `pdx_validate.py`.
+- Third log pass, same day (1,396 `error.log` entries, 67 mod-owned and fixed; `game.log` clean):
+  - `interface/topbar_traditions_view.gui`: removed the orphaned second `ascension_perks` container left over from
+    the vertical sidebar layout and its unused `@tradition_box_height` variable.
+  - Namelist localisation: added `Huaca` and `Picchu` to `stellarisplus_namelist_names_l_english.yml`.
+  - `common/economic_categories/zz_sp_economic_categories.txt`: removed 63 unused `generate_add_modifiers` and
+    `generate_mult_modifiers` entries and the unused `starbase_stations` `triggered_upkeep_modifier` reported by
+    4.6.2, and dropped the 17 non-GPM categories that became identical to vanilla.
+
 Date: 2026-10-09
 
 - Stellaris 4.5.2 compatibility, from the 2026-10-09 runtime log (1,512 `error.log` entries; the 191 fixed in the previous pass are gone):

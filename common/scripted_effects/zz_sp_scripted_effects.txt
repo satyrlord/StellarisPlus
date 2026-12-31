@@ -1,4 +1,4 @@
-# OVERRIDE: zz_sp_ — Hide the invalid vanilla Subterfuge asset random-list preview, target common/scripted_effects/espionage_event_effects.txt
+# OVERRIDE: zz_sp_ — Hide the invalid vanilla Subterfuge asset random-list preview and gate Ancient Legacy random FE building grants, targets common/scripted_effects/espionage_event_effects.txt and fallen_empire_scripted_effects.txt
 # === merged from 00_eotf_chain_markers.txt ===
 # Burial world + chain system flags (capital moves do not move the chain).
 # Referenced from eotf.191 and eotf.190.
@@ -986,10 +986,12 @@ grant_random_fe_building = {
 			1 = {
 				modifier = {
 					factor = 0
-					NOR = {
-						NOT = { has_country_flag = fe_clinic_1_can_build }
-						is_regular_empire = yes
-						is_hive_empire = yes
+					OR = {
+						has_country_flag = fe_clinic_1_can_build
+						NOR = {
+							is_regular_empire = yes
+							is_hive_empire = yes
+						}
 					}
 				}
 				grant_fe_building = { BUILDING = fe_clinic_1 }
@@ -1046,20 +1048,6 @@ grant_random_fe_building = {
 	}
 }
 
-# Keep the shared helper aligned with vanilla so non-random FE building grants,
-# future upstream uses, and other mods do not inherit the Ancient Legacy gate.
-grant_fe_building = {
-	change_variable = { which = $BUILDING$_build_count value = 1 }
-	change_variable = { which = $BUILDING$_upgrade_count value = 1 }
-	set_country_flag = $BUILDING$_can_build
-	set_timed_country_flag = { flag = recently_got_$BUILDING$ days = 30 }
-	create_message = {
-		type = FALLEN_EMPIRE_BUILDING_GAINED
-		localization = MESSAGE_FALLEN_EMPIRE_BUILDING_GAINED
-		target = root
-		days = 30
-	}
-}
 
 # The vanilla effect exposes locked_random_list while building option tooltips,
 # which renders the untranslated NO_POSSIBLE_OPTION engine fallback. Keep the

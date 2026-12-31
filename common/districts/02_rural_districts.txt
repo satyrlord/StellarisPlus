@@ -16,6 +16,7 @@ district_generator = {
 
 	zone_slots = {
 		slot_energy
+		slot_energy_urban
 	}
 
 	show_on_uncolonized = {
@@ -187,6 +188,7 @@ district_mining = {
 
 	zone_slots = {
 		slot_minerals
+		slot_minerals_urban
 	}
 
 	desc = {
@@ -374,6 +376,7 @@ district_farming = {
 
 	zone_slots = {
 		slot_food
+		slot_food_urban
 	}
 
 	show_on_uncolonized = {
@@ -544,6 +547,7 @@ district_geothermal = {
 
 	zone_slots = {
 		slot_energy
+		slot_energy_urban
 	}
 	show_on_uncolonized = { uses_district_set = volcanic_world }
 	potential = { uses_district_set = volcanic_world }
@@ -638,6 +642,7 @@ district_melting = {
 
 	zone_slots = {
 		slot_minerals
+		slot_minerals_urban
 	}
 
 	show_on_uncolonized = {

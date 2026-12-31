@@ -1,4 +1,4 @@
-﻿### Fantasy welsh
+### Fantasy welsh
 ### Names from Welsh name generator at http://www.mwyler.com/fng/ several of the name generators at https://www.kirith.com/name/ , and the Arthurian name generator at http://fantasynamegenerators.com/
 
 cybrxkhan_fantasy_welsh = {	
@@ -54,7 +54,7 @@ cybrxkhan_fantasy_welsh = {
 		military_station_large = {}	
 	}
 	
-	Fleet_names = {
+	fleet_names = {
 		random_names = {
 			"Camlactacus Host" "Constarnach Host" "Aninore Host" "Flongoire Host" "Carnwene Host" "Aragan Host" "Esyth Host" "Elsalt Host" "Clanwen Host" "Enydron Host" "Aedyer Host" "Cerdwal Host" "Marnyg Host" "Cyhywydeu Host" "Glwyad Host" "Manabroke Host" "Addwyd Host" "Madon Host" "Braadoc Host" "Cradval Host" 
 		}

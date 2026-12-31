@@ -14,7 +14,7 @@ quoted strings, inline math, parameter placeholders) and runs checks:
   5. textureFile paths pointing to existing DDS files
   6. Duplicate localisation keys
   7. Localisation file format (language header, UTF-8 BOM)
-    8. Non-localisation Paradox script files must be UTF-8 without BOM
+  8. Non-localisation Paradox script files must be valid UTF-8 without BOM
 
 Usage:
     uv run pdx_validate.py <mod_root> [--check CHECK,...] [--json]
@@ -571,31 +571,28 @@ def check_texture_paths(root: Path) -> list[dict]:
 def check_script_encoding(root: Path) -> list[dict]:
     """Ensure Paradox script files do not start with a UTF-8 BOM.
 
-    Exception: common/name_lists/ files must have BOM (Stellaris lexer.cpp
-    requirement for name list files).
+    This includes common/name_lists/: since Stellaris 4.6 a BOM there makes the
+    game read every nested block as a separate name list.
     """
     findings: list[dict] = []
 
-    name_lists_dir = (root / "common" / "name_lists").resolve()
-
     for fp in _walk(root, _SCRIPT_EXTS):
         raw = fp.read_bytes()
-        # name_lists/*.txt files require BOM — skip the no-BOM check for them
-        if fp.resolve().is_relative_to(name_lists_dir):
-            if not raw.startswith(b"\xef\xbb\xbf"):
-                findings.append({
-                    "file": _rel(fp, root),
-                    "severity": "error",
-                    "check": "script_bom",
-                    "message": "name_lists file must be UTF-8 with BOM (Stellaris lexer requirement)",
-                })
-            continue
         if raw.startswith(b"\xef\xbb\xbf"):
             findings.append({
                 "file": _rel(fp, root),
                 "severity": "error",
                 "check": "script_bom",
                 "message": "Paradox script file must be UTF-8 without BOM",
+            })
+        try:
+            raw.decode("utf-8")
+        except UnicodeDecodeError as exc:
+            findings.append({
+                "file": _rel(fp, root),
+                "severity": "error",
+                "check": "invalid_utf8",
+                "message": f"Paradox script file is not valid UTF-8 ({exc})",
             })
 
     return findings
@@ -614,7 +611,7 @@ def check_localisation(root: Path) -> list[dict]:
 
     all_keys: dict[tuple[str, str], list[tuple[str, int]]] = defaultdict(list)
     lang_re = re.compile(r"^\s*(l_\w+):\s*$")
-    key_re = re.compile(r"^\s+([A-Za-z_0-9.]+)\s*:\s*\d*\s+\"")
+    key_re = re.compile(r"^\s*([A-Za-z_0-9.'-]+)\s*:\s*\d*\s+\"")
 
     for fp in sorted(loc_dir.rglob("*.yml")):
         raw = fp.read_bytes()

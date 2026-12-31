@@ -31,7 +31,7 @@ included_building_sets = {
     origin
 }
 
-include = {
+included_buildings = {
     building_genomic_facility
     building_toxic_bath
     building_medical_1

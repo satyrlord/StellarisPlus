@@ -1,4 +1,4 @@
-# OVERRIDE: vanilla 4.5 copy; only zone_building_slots_add uses @BPV_ZONE_SLOT (BPVR More Building Slots).
+# OVERRIDE: vanilla 4.6.2 copy; only zone_building_slots_add uses @BPV_ZONE_SLOT (BPVR More Building Slots).
 icon = GFX_district_specialization_rare_crystals
 base_buildtime = @zone_buildtime
 
@@ -9,9 +9,8 @@ potential = { # planet scope
 unlock = { # planet scope
 	hidden_trigger = {
 		has_rare_crystals_deposit = yes
-		exists = owner
 	}
-	owner = {
+	owner? = {
 		has_technology = tech_mine_rare_crystals
 	}
 }
@@ -39,6 +38,10 @@ convert_to = {
 	zone_rare_crystals_hive
 }
 
+planet_limit = {
+	base = 1
+}
+
 inline_script = {
 	script = jobs/zone_miner_add
 	AMOUNT = $AMOUNT$
@@ -55,14 +58,16 @@ ai_priority = 10
 triggered_desc = {
 	text = miner_is_crystal_miner_tt
 	trigger = {
-		exists = owner
-		owner = { is_gestalt = no }
+		owner? = {
+			is_gestalt = no
+		}
 	}
 }
 triggered_desc = {
 	text = mining_drone_is_crystal_miner_tt
 	trigger = {
-		exists = owner
-		owner = { is_gestalt = yes }
+		owner? = {
+			is_gestalt = yes
+		}
 	}
 }

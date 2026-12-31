@@ -138,7 +138,7 @@ district_hab_housing = {
 		}
 		modifier = {
 			planet_housing_add = 100
-			job_alloy_drone_add = 100
+			job_fabricator_add = 100
 		}
 	}
 
@@ -190,7 +190,7 @@ district_hab_housing = {
 		}
 		modifier = {
 			planet_housing_add = 100
-			job_alloy_drone_add = 100
+			job_fabricator_add = 100
 		}
 	}
 

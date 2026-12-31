@@ -6,7 +6,7 @@ Describes every file type used by the StellarisPlus mod and where
 changes should go. Use this document when adding new files, looking
 up folder purposes, or onboarding new contributors.
 
-- Supported Stellaris version: `v4.3.*` (see `descriptor.mod`).
+- Supported Stellaris version: `v4.6.*` (see `descriptor.mod`).
 - License: GPL-3.0 (see `LICENSE`).
 
 ---
@@ -78,6 +78,7 @@ Paradox Script (`.txt`). All gameplay logic lives here.
   - `common/inline_scripts/districts/` -- BPV zone-slot templates
     (`BPV_district_slots*.txt`)
   - `common/inline_scripts/more_zones/` -- More Zones shared job/effect fragments
+  - `common/inline_scripts/zones/` -- BPVR shared zone slot overrides (`shared_*_zone.txt`)
 - `common/districts/*.txt` -- District definitions
   (city, rural, habitat, ring-world, arcology)
 - `common/zones/*.txt` -- Zone definitions (building slot containers within districts)

@@ -1,4 +1,4 @@
-﻿### Fantasy Gallic
+### Fantasy Gallic
 ### Names thrown into a markov generator
 
 cybrxkhan_fantasy_gallic = {
@@ -54,7 +54,7 @@ cybrxkhan_fantasy_gallic = {
 		military_station_large = {}	
 	}
 	
-	Fleet_names = {
+	fleet_names = {
 		random_names = {
 			"Tovirii Fleet" "Cunos Fleet" "Sutinata Fleet" "Aestugna Fleet" "Incorius Fleet" "Epata Fleet" "Argalius Fleet" "Vrosinna Fleet" 
 		}

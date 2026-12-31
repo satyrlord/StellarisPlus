@@ -1,4 +1,4 @@
-﻿### Fantasy Breton
+### Fantasy Breton
 ### Breton names tossed in a markov generator
 
 cybrxkhan_fantasy_breton = {	
@@ -54,7 +54,7 @@ cybrxkhan_fantasy_breton = {
 		military_station_large = {}	
 	}
 	
-	Fleet_names = {
+	fleet_names = {
 		random_names = {
 			"Tuderlé Host" "Ewalec'ha Host" "Armellon Host" "Charzheg Host" "Gauent-enen Host" "Arzhud Host" "Rivonac'h Host" "Meot Colé Host" "Brewalortus Host" "Sendrian Host" "Gaell Host" "Arnez Host" "Kloi Host" 
 		}

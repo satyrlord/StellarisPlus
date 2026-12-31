@@ -1,4 +1,4 @@
-﻿### Dungeons and Dragons Gnome
+### Dungeons and Dragons Gnome
 ### Names all from random name generation at http://fantasynamegenerators.com/
 
 cybrxkhan_dd_gnome = {
@@ -54,7 +54,7 @@ cybrxkhan_dd_gnome = {
 		military_station_large = {}	
 	}
 	
-	Fleet_names = {
+	fleet_names = {
 		random_names = {
 			"Quove Startrekkers" "Rontin Startrekkers" "Urinla Startrekkers" "Jelzu Startrekkers" "Saldon Startrekkers" "Erxi Startrekkers" "Jeldridira Startrekkers" "Xotra Startrekkers" "Jeton Startrekkers" "Jelgrigris Startrekkers" "Saldira Startrekkers" 
 		}

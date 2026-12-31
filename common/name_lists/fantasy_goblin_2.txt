@@ -1,4 +1,4 @@
-﻿### Fantasy goblin_2
+### Fantasy goblin_2
 ### Names all from random name generation at http://fantasynamegenerators.com/
 
 cybrxkhan_fantasy_goblin_2 = {	
@@ -54,7 +54,7 @@ cybrxkhan_fantasy_goblin_2 = {
 		military_station_large = {}	
 	}
 	
-	Fleet_names = {
+	fleet_names = {
 		random_names = {
 			"Iok Hunters" "Klegz Hunters" "Toikoikt Hunters" "Krurang Hunters" "Slank Hunters" "Griofeerxea Hunters" "Fremiohea Hunters" "Swalguss Hunters" "Heq Hunters" "Raax Hunters" "Vraznaar Hunters" "Xaamalb Hunters" "Pruhug Hunters" "Sioh Hunters" "Frash Hunters" "Gieglezz Hunters" 
 		}

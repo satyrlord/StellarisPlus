@@ -5,7 +5,9 @@
 			"paths": [
 				"common/scripted_variables/zz_bpv_defines.txt",
 				"common/defines/zzzz_bpv_zone_slots_override.txt",
-				"common/inline_scripts/districts/BPV_district_slots.txt"
+				"common/inline_scripts/districts/BPV_district_slots.txt",
+				"common/inline_scripts/zones/",
+				"interface/zz_planet_view.gui"
 			]
 		}
 	},

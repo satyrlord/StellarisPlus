@@ -1,9 +1,8 @@
-# OVERRIDE: vanilla 4.5 copy; only zone_building_slots_add uses @BPV_ZONE_SLOT (BPVR More Building Slots).
+# OVERRIDE: vanilla 4.6.2 copy; only zone_building_slots_add uses @BPV_ZONE_SLOT (BPVR More Building Slots).
 icon = GFX_district_specialization_priest
 base_buildtime = @zone_buildtime
 potential = { # planet scope
-	hidden_trigger = { exists = owner }
-	owner = {
+	owner? = {
 		is_spiritualist = yes
 	}
 	OR = {
@@ -55,3 +54,14 @@ ai_resource_production = {
 	}
 }
 ai_priority = 10
+
+convert_to = {
+	zone_unity
+	zone_unity_arcology
+	zone_unity_ring_world
+	zone_unity_nexus
+	zone_unity_bio_trophy
+	zone_unity_bio_trophy_arcology
+	zone_unity_bio_trophy_ring_world
+	zone_unity_bio_trophy_nexus
+}

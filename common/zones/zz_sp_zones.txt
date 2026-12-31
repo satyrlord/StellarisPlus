@@ -1,4 +1,3 @@
-
 # OVERRIDE: zz_sp_ — fixes and extends vanilla zones, common/zones
 
 zone_introspective_laboratory = {
@@ -82,8 +81,12 @@ zone_default = {
 
 	resources = {
 		category = planet_zones
-		cost = {
-			minerals = @zone_cost
+		inline_script = {
+			script = buildings/nomadic_cost_switcher
+			REGULAR_RESOURCE = minerals
+			NOMADIC_RESOURCE = alloys
+			COST = @zone_cost
+			NOMADIC_COST_MULT = 0.5
 		}
 	}
 
@@ -93,7 +96,7 @@ zone_default = {
 		default
 	}
 
-	include = {
+	included_buildings = {
 		all
 	}
 
@@ -121,8 +124,7 @@ zone_urban = {
 	base_buildtime = @zone_buildtime
 	potential = { # planet scope
 		hidden_trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_wilderness_empire = no
 			}
 		}
@@ -130,8 +132,7 @@ zone_urban = {
 
 	unlock = { # planet scope
 		hidden_trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_wilderness_empire = no
 			}
 		}
@@ -139,8 +140,12 @@ zone_urban = {
 
 	resources = {
 		category = planet_zones
-		cost = {
-			minerals = @zone_cost
+		inline_script = {
+			script = buildings/nomadic_cost_switcher
+			REGULAR_RESOURCE = minerals
+			NOMADIC_RESOURCE = alloys
+			COST = @zone_cost
+			NOMADIC_COST_MULT = 0.5
 		}
 	}
 
@@ -155,7 +160,7 @@ zone_urban = {
 		habitat_urban
 	}
 
-	include = {
+	included_buildings = {
 		all
 	}
 
@@ -184,7 +189,7 @@ zone_urban = {
 	}
 
 	ai_priority = 2
-	ai_weight_coefficient = 0.5
+	ai_weight_coefficient = 0.15
 }
 
 
@@ -262,25 +267,31 @@ zone_subterranean_urban = {
 	icon = GFX_district_specialization_urban
 	base_buildtime = @zone_buildtime
 	potential = { # planet scope
-		exists = owner
-		owner = {
+		owner? = {
 			is_subterranean_empire = yes
 		}
 	}
 
 	unlock = { # planet scope
 		hidden_trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_subterranean_empire = yes
 			}
 		}
 	}
 
+	convert_to = {
+		zone_minerals
+	}
+
 	resources = {
 		category = planet_zones
-		cost = {
-			minerals = @zone_cost
+		inline_script = {
+			script = buildings/nomadic_cost_switcher
+			REGULAR_RESOURCE = minerals
+			NOMADIC_RESOURCE = alloys
+			COST = @zone_cost
+			NOMADIC_COST_MULT = 0.5
 		}
 	}
 
@@ -318,8 +329,7 @@ zone_agrarian_urban = {
 	icon = GFX_district_specialization_agrarian
 	base_buildtime = @zone_buildtime
 	potential = { # planet scope
-		exists = owner
-		owner = {
+		owner? = {
 			has_valid_civic = civic_agrarian_idyll
 		}
 		if = {
@@ -334,8 +344,7 @@ zone_agrarian_urban = {
 
 	unlock = { # planet scope
 		hidden_trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				has_valid_civic = civic_agrarian_idyll
 			}
 			if = {
@@ -349,10 +358,20 @@ zone_agrarian_urban = {
 		}
 	}
 
+	convert_to = {
+		zone_agrarian_anglers
+		zone_anglers
+		zone_food
+	}
+
 	resources = {
 		category = planet_zones
-		cost = {
-			minerals = @zone_cost
+		inline_script = {
+			script = buildings/nomadic_cost_switcher
+			REGULAR_RESOURCE = minerals
+			NOMADIC_RESOURCE = alloys
+			COST = @zone_cost
+			NOMADIC_COST_MULT = 0.5
 		}
 	}
 
@@ -390,8 +409,7 @@ zone_agrarian_anglers = {
 	icon = GFX_district_specialization_urban
 	base_buildtime = @zone_buildtime
 	potential = { # planet scope
-		exists = owner
-		owner = {
+		owner? = {
 			has_valid_civic = civic_agrarian_idyll
 			is_anglers_empire = yes
 		}
@@ -400,8 +418,7 @@ zone_agrarian_anglers = {
 
 	unlock = { # planet scope
 		hidden_trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				has_valid_civic = civic_agrarian_idyll
 				is_anglers_empire = yes
 			}
@@ -409,10 +426,20 @@ zone_agrarian_anglers = {
 		}
 	}
 
+	convert_to = {
+		zone_anglers
+		zone_agrarian_urban
+		zone_food
+	}
+
 	resources = {
 		category = planet_zones
-		cost = {
-			minerals = @zone_cost
+		inline_script = {
+			script = buildings/nomadic_cost_switcher
+			REGULAR_RESOURCE = minerals
+			NOMADIC_RESOURCE = alloys
+			COST = @zone_cost
+			NOMADIC_COST_MULT = 0.5
 		}
 	}
 
@@ -437,6 +464,7 @@ zone_agrarian_anglers = {
 	inline_script = {
 		script = jobs/zone_factory_add
 		AMOUNT = @bonus_scaling_district_3_jobs
+		LARGE_AMOUNT = @bonus_scaling_district_3_jobs
 	}
 
 	inline_script = {
@@ -446,13 +474,6 @@ zone_agrarian_anglers = {
 
 	planet_modifier = {
 		zone_building_slots_add = 3
-	}
-
-	triggered_desc = {
-		trigger = {
-			always = yes
-		}
-		text = zone_anglers_triggered_desc
 	}
 
 	ai_priority = 1
@@ -482,30 +503,28 @@ zone_habitat_knights = {
 	swap_type_weight = 5
 
 	potential = { # planet scope
-		exists = owner
-		owner = {
+		owner? = {
 			has_origin = origin_toxic_knights
 			NOT = {
 				has_country_flag = quest_abandoned
 			}
 		}
 		OR = {
-			planet = { has_planet_flag = toxic_knights_habitat }
+			has_planet_flag = toxic_knights_habitat
 			has_building = building_order_castle
 		}
 	}
 
 	unlock = { # colony scope
 		hidden_trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				has_origin = origin_toxic_knights
 				NOT = {
 					has_country_flag = quest_abandoned
 				}
 			}
 			OR = {
-				planet = { has_planet_flag = toxic_knights_habitat }
+				has_planet_flag = toxic_knights_habitat
 				has_building = building_order_castle
 			}
 		}
@@ -594,7 +613,7 @@ zone_urban_wilderness = {
 		urban
 	}
 
-	include = {
+	included_buildings = {
 		all
 	}
 
@@ -686,7 +705,7 @@ zone_MZ_payback = {
         origin
     }
 
-    include = {
+    included_buildings = {
         building_genomic_facility
         building_toxic_bath
         building_medical_1
@@ -1101,10 +1120,6 @@ zone_MZ_primal_calling = {
         cost = {
             minerals = @zone_cost
         }
-	}
-
-	resources = {
-		category = planet_districts_cities
 		upkeep = {	# extra food upkeep on ecus
 			food = 10
 			mult = value:count_districts|TYPE|city|
@@ -2449,10 +2464,14 @@ zone_research_physics = {
 		AMOUNT = @scaling_district_1_job
 	}
 
-    inline_script = {
-        script = more_zones/zone_physicists_add_habitat
-        LARGE_AMOUNT = @scaling_district_1_job
-    }
+	inline_script = {
+		script = zones/potential_no_wilderness
+	}
+
+	inline_script = {
+		script = more_zones/zone_physicists_add_habitat
+		LARGE_AMOUNT = @scaling_district_1_job
+	}
 
 	triggered_desc = {
 		trigger = {
@@ -2464,6 +2483,7 @@ zone_research_physics = {
 	zone_sets = {
 		urban
 		habitat_research
+		polytechnic
 	}
 
 	inline_script = {
@@ -2471,6 +2491,8 @@ zone_research_physics = {
 	}
 
 	ai_priority = 15
+
+	ai_weight_coefficient = 1.1
 }
 
 
@@ -2480,10 +2502,14 @@ zone_research_society = {
 		AMOUNT = @scaling_district_1_job
 	}
 
-    inline_script = {
-        script = more_zones/zone_biologists_add_habitat
-        LARGE_AMOUNT = @scaling_district_1_job
-    }
+	inline_script = {
+		script = zones/potential_no_wilderness
+	}
+
+	inline_script = {
+		script = more_zones/zone_biologists_add_habitat
+		LARGE_AMOUNT = @scaling_district_1_job
+	}
 
 	triggered_desc = {
 		trigger = {
@@ -2495,6 +2521,7 @@ zone_research_society = {
 	zone_sets = {
 		urban
 		habitat_research
+		polytechnic
 	}
 
 	inline_script = {
@@ -2502,6 +2529,8 @@ zone_research_society = {
 	}
 
 	ai_priority = 15
+
+	ai_weight_coefficient = 1.1
 }
 
 zone_research_engineering = {
@@ -2510,10 +2539,14 @@ zone_research_engineering = {
 		AMOUNT = @scaling_district_1_job
 	}
 
-    inline_script = {
-        script = more_zones/zone_engineers_add_habitat
-        LARGE_AMOUNT = @scaling_district_1_job
-    }
+	inline_script = {
+		script = zones/potential_no_wilderness
+	}
+
+	inline_script = {
+		script = more_zones/zone_engineers_add_habitat
+		LARGE_AMOUNT = @scaling_district_1_job
+	}
 
 	triggered_desc = {
 		trigger = {
@@ -2525,6 +2558,7 @@ zone_research_engineering = {
 	zone_sets = {
 		urban
 		habitat_research
+		polytechnic
 	}
 
 	inline_script = {
@@ -2532,6 +2566,8 @@ zone_research_engineering = {
 	}
 
 	ai_priority = 15
+
+	ai_weight_coefficient = 1.1
 }
 # === merged from BPVR More Building Slots - arkship zones (4.4 Nomads) ===
 zone_ark_research_unity = {
@@ -2539,7 +2575,7 @@ zone_ark_research_unity = {
 	base_buildtime = @zone_buildtime
 	potential = {
 	hidden_trigger = {
-		owner = {
+			owner? = {
 			is_nomadic = yes
 			is_gestalt = no
 		}
@@ -2547,7 +2583,7 @@ zone_ark_research_unity = {
 }
 	unlock = {
 	hidden_trigger = {
-		owner = {
+			owner? = {
 			is_nomadic = yes
 			is_gestalt = no
 		}
@@ -2576,6 +2612,7 @@ zone_ark_research_unity = {
 	engineering
 }
 	convert_to = {
+		zone_ark_research_unity_gestalt
 	zone_research_unity
 }
 	inline_script = {
@@ -2584,6 +2621,7 @@ zone_ark_research_unity = {
 	inline_script = {
 	script = jobs/zone_researchers_add
 	AMOUNT = @scaling_district_researchers_5_jobs
+		LARGE_AMOUNT = @scaling_district_researchers_2_jobs
 }
 	inline_script = {
 	script = jobs/zone_unity_jobs_add
@@ -2610,7 +2648,7 @@ zone_ark_industrial = {
 	base_buildtime = @zone_buildtime
 	potential = {
 	hidden_trigger = {
-		owner = {
+			owner? = {
 			is_nomadic = yes
 			is_gestalt = no
 		}
@@ -2618,7 +2656,7 @@ zone_ark_industrial = {
 }
 	unlock = {
 	hidden_trigger = {
-		owner = {
+			owner? = {
 			is_nomadic = yes
 			is_gestalt = no
 		}
@@ -2645,7 +2683,9 @@ zone_ark_industrial = {
 	origin
 }
 	convert_to = {
+		zone_ark_foundry
 	zone_industrial
+		zone_foundry
 }
 	inline_script = {
 	script = zones/shared_city_non_urban_zone_modifiers
@@ -2658,6 +2698,7 @@ zone_ark_industrial = {
 	inline_script = {
 	script = jobs/zone_factory_add
 	AMOUNT = @scaling_district_3_jobs
+		AMOUNT2 = @scaling_district_3_jobs
 }
 	inline_script = {
 	script = jobs/zone_trader_add
@@ -2680,7 +2721,7 @@ zone_ark_research_unity_gestalt = {
 	base_buildtime = @zone_buildtime
 	potential = {
 	hidden_trigger = {
-		owner = {
+			owner? = {
 			is_nomadic = yes
 			is_gestalt = yes
 		}
@@ -2688,7 +2729,7 @@ zone_ark_research_unity_gestalt = {
 }
 	unlock = {
 	hidden_trigger = {
-		owner = {
+			owner? = {
 			is_nomadic = yes
 			is_gestalt = yes
 		}
@@ -2714,6 +2755,7 @@ zone_ark_research_unity_gestalt = {
 	trade
 }
 	convert_to = {
+		zone_ark_research_unity
 	zone_research_unity
 }
 	inline_script = {
@@ -2722,6 +2764,7 @@ zone_ark_research_unity_gestalt = {
 	inline_script = {
 	script = jobs/zone_researchers_add
 	AMOUNT = @scaling_district_researchers_5_jobs
+		LARGE_AMOUNT = @scaling_district_researchers_2_jobs
 }
 	inline_script = {
 	script = jobs/zone_unity_jobs_add
@@ -2748,7 +2791,7 @@ zone_ark_foundry = {
 	base_buildtime = @zone_buildtime
 	potential = {
 	hidden_trigger = {
-		owner = {
+			owner? = {
 			is_nomadic = yes
 			is_gestalt = yes
 		}
@@ -2756,7 +2799,7 @@ zone_ark_foundry = {
 }
 	unlock = {
 	hidden_trigger = {
-		owner = {
+			owner? = {
 			is_nomadic = yes
 			is_gestalt = yes
 		}
@@ -2782,7 +2825,9 @@ zone_ark_foundry = {
 	trade
 }
 	convert_to = {
+		zone_ark_industrial
 	zone_foundry
+		zone_industrial
 }
 	inline_script = {
 	script = zones/shared_city_non_urban_zone_modifiers
@@ -2795,6 +2840,7 @@ zone_ark_foundry = {
 	inline_script = {
 	script = jobs/zone_trader_add
 	AMOUNT = @scaling_district_2_jobs
+		AMOUNT2 = @scaling_district_2_jobs
 }
 	planet_modifier = {
 	zone_building_slots_add = @BPV_ZONE_SLOT
@@ -2815,7 +2861,7 @@ zone_ark_engine_bypass = {
 	AMOUNT = 50
 }
 	potential = {
-	owner = {
+		owner? = {
 		has_technology = tech_afterburners_1
 	}
 }
@@ -2841,7 +2887,7 @@ zone_ark_shield_overloader = {
 	AMOUNT = 50
 }
 	potential = {
-	owner = {
+		owner? = {
 		has_technology = tech_shields_2
 	}
 }
@@ -2869,7 +2915,7 @@ zone_ark_reactor_physics = {
 }
 	potential = {
 	hidden_trigger = {
-		owner = {
+			owner? = {
 			has_technology = tech_physics_1
 		}
 	}
@@ -2912,7 +2958,7 @@ zone_ark_farm_society = {
 }
 	potential = {
 	hidden_trigger = {
-		owner = {
+			owner? = {
 			has_technology = tech_society_1
 		}
 	}
@@ -2953,7 +2999,7 @@ zone_ark_waystation_trade = {
 	icon = GFX_district_specialization_trade
 	base_buildtime = @zone_buildtime
 	potential = {
-	owner = {
+		owner? = {
 		is_nomadic = yes
 		has_technology = tech_waystation_2
 	}
@@ -2997,7 +3043,7 @@ zone_ark_missile_silos = {
 	icon = GFX_district_specialization_missile
 	base_buildtime = @zone_buildtime
 	potential = {
-	owner = {
+		owner? = {
 		has_technology = tech_missiles_2
 	}
 }
@@ -3027,8 +3073,9 @@ zone_ark_missile_silos = {
 }
 	planet_modifier = {
 	zone_building_slots_add = @BPV_ZONE_SLOT
-	planet_soldiers_alloys_upkeep_add = 0.15
-	weapon_explosive_from_soldiers = 0.05
+	planet_soldiers_alloys_upkeep_add = 0.25
+	planet_soldiers_volatile_motes_upkeep_add = 0.15
+	weapon_explosive_from_soldiers = @arkship_zone_weapon_damage_from_soldiers
 }
 	zone_sets = {
 	ark_military
@@ -3043,7 +3090,7 @@ zone_ark_ammunition_lines = {
 	icon = GFX_district_specialization_gun
 	base_buildtime = @zone_buildtime
 	potential = {
-	owner = {
+		owner? = {
 		has_technology = tech_mass_drivers_2
 	}
 }
@@ -3073,8 +3120,9 @@ zone_ark_ammunition_lines = {
 }
 	planet_modifier = {
 	zone_building_slots_add = @BPV_ZONE_SLOT
-	planet_soldiers_alloys_upkeep_add = 0.15
-	weapon_kinetic_from_soldiers = 0.05
+	planet_soldiers_alloys_upkeep_add = 0.25
+	planet_soldiers_volatile_motes_upkeep_add = 0.15
+	weapon_kinetic_from_soldiers = @arkship_zone_weapon_damage_from_soldiers
 }
 	zone_sets = {
 	ark_military
@@ -3089,7 +3137,7 @@ zone_ark_laser_capacitors = {
 	icon = GFX_district_specialization_laser
 	base_buildtime = @zone_buildtime
 	potential = {
-	owner = {
+		owner? = {
 		has_technology = tech_lasers_2
 	}
 }
@@ -3119,8 +3167,9 @@ zone_ark_laser_capacitors = {
 }
 	planet_modifier = {
 	zone_building_slots_add = @BPV_ZONE_SLOT
-	planet_soldiers_alloys_upkeep_add = 0.15
-	weapon_energy_from_soldiers = 0.05
+	planet_soldiers_alloys_upkeep_add = 0.25
+	planet_soldiers_rare_crystals_upkeep_add = 0.15
+	weapon_energy_from_soldiers = @arkship_zone_weapon_damage_from_soldiers
 }
 	zone_sets = {
 	ark_military
@@ -3135,7 +3184,7 @@ zone_ark_flight_decks = {
 	icon = GFX_district_specialization_fighter
 	base_buildtime = @zone_buildtime
 	potential = {
-	owner = {
+		owner? = {
 		has_technology = tech_strike_craft_1
 	}
 }
@@ -3165,8 +3214,9 @@ zone_ark_flight_decks = {
 }
 	planet_modifier = {
 	zone_building_slots_add = @BPV_ZONE_SLOT
-	planet_soldiers_alloys_upkeep_add = 0.15
-	weapon_strike_craft_from_soldiers = 0.05
+	planet_soldiers_alloys_upkeep_add = 0.25
+	planet_soldiers_exotic_gases_upkeep_add = 0.15
+	weapon_strike_craft_from_soldiers = @arkship_zone_weapon_damage_from_soldiers
 }
 	zone_sets = {
 	ark_military
@@ -3201,7 +3251,7 @@ zone_ark_shipwright = {
 	icon = GFX_district_specialization_forever_cruise_crew
 	base_buildtime = @zone_buildtime
 	potential = {
-	owner = {
+		owner? = {
 		has_technology = tech_doctrine_navy_size_1
 	}
 }
@@ -3234,8 +3284,8 @@ zone_ark_shipwright = {
 	planet_modifier = {
 	zone_building_slots_add = @BPV_ZONE_SLOT
 	planet_soldiers_alloys_upkeep_add = 0.25
-	naval_cap_from_shipwright = 2
-	ship_build_speed_from_shipwright = 0.015
+		naval_cap_from_shipwright = @arkship_zone_naval_cap_from_shipwright
+		ship_build_speed_from_shipwright = @arkship_zone_build_speed_from_shipwright
 }
 	zone_sets = {
 	ark_military
@@ -3266,7 +3316,7 @@ zone_ark_military_engineering = {
 }
 	potential = {
 	hidden_trigger = {
-		owner = {
+			owner? = {
 			has_technology = tech_engineering_1
 		}
 	}
@@ -3319,7 +3369,7 @@ zone_ark_forever_cruise_engineering = {
 }
 	potential = {
 	hidden_trigger = {
-		owner = {
+			owner? = {
 			has_technology = tech_engineering_1
 		}
 	}
@@ -3401,7 +3451,7 @@ zone_ark_sacred_path_pilgrims = {
 	triggered_desc = {
 	text = zone_ark_sacred_path_pilgrims_tt
 	trigger = {
-		owner = {
+			owner? = {
 			has_origin = origin_sacred_path
 		}
 	}

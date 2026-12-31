@@ -1,4 +1,4 @@
-﻿### Fantasy sioux
+### Fantasy sioux
 ### Names from sioux name generator at http://donjon.bin.sh/name/
 
 
@@ -55,7 +55,7 @@ cybrxkhan_fantasy_sioux = {
 		military_station_large = {}	
 	}
 	
-	Fleet_names = {
+	fleet_names = {
 		random_names = {
 			"Nikakah Starfarers" "Wichika Starfarers" "Manataha Starfarers" "Matana Starfarers" "Yanahkan Starfarers" "Wanoyakon Starfarers" "Wanataca Starfarers" "Ahcakeka Starfarers" "Wahkachinta Starfarers" 
 		}

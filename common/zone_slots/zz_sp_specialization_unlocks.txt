@@ -1,3 +1,4 @@
+# OVERRIDE: zz_sp_ — adds upgraded-capital unlock to nexus/hive/arcology/ringworld slots and machine-empire bypass to food/mineral slots, common/zone_slots/00_zone_slots.txt
 slot_nexus = {
 	included_zone_sets = {
 		nexus
@@ -117,6 +118,9 @@ slot_food = {
 	included_zone_sets = {
 		food
 	}
+	potential = {
+		owner? = { is_megacity_architects_empire = no }
+	}
 	unlock = {
 		custom_tooltip = {
 			fail_text = zone_unavailable_tech_food_processing_1
@@ -153,6 +157,9 @@ slot_food = {
 slot_minerals = {
 	included_zone_sets = {
 		minerals
+	}
+	potential = {
+		owner? = { is_megacity_architects_empire = no }
 	}
 	unlock = {
 		custom_tooltip = {

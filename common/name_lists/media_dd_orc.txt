@@ -1,4 +1,4 @@
-﻿### Dungeons and Dragons Orcs
+### Dungeons and Dragons Orcs
 ### Names all from random name generation at http://fantasynamegenerators.com/
 
 cybrxkhan_dd_orc = {	
@@ -54,7 +54,7 @@ cybrxkhan_dd_orc = {
 		military_station_large = {}	
 	}
 	
-	Fleet_names = {
+	fleet_names = {
 		random_names = {
 			"Vogguk Horde" "Dhovof Horde" "Rhoz Draban Horde" "Ghakzar Horde" "Dhatull Horde" "Zhurdug Horde" "Benzul Horde" "Rudrakk Horde" "Shul Udram Horde" "Muall Voteeh Horde" "Brugva Horde" "Jobokk Horde" 
 		}
@@ -367,7 +367,7 @@ cybrxkhan_dd_orc = {
 				"the Lethal"
 				"the Lost"
 				"the Loyal"
-				"the Macabre"
+				SP_CHR_the_Macabre
 				"the Mad"
 				"the Mighty"
 				"the Miscreant"

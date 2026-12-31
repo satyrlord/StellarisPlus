@@ -1,4 +1,4 @@
-﻿### Fantasy Paleoiberian and Celtiberian
+### Fantasy Paleoiberian and Celtiberian
 ### Names thrown into a markov generator
 
 cybrxkhan_handmade_paleoiberian = {	
@@ -54,7 +54,7 @@ cybrxkhan_handmade_paleoiberian = {
 		military_station_large = {}	
 	}
 	
-	Fleet_names = {
+	fleet_names = {
 		random_names = {
 			"Veven Skyriders" "Kor Epile Skyriders" "Galubon Bele Skyriders" "Bribracus Skyriders" "Matu-Anes Skyriders" "Kerta-Tui Skyriders" "Togetir Skyriders" "Akertaves Skyriders" "Bosunike Skyriders" "Autor Skyriders" "Koritus Skyriders" "Arset Lakas Skyriders" "Reduoves Skyriders" 
 		}

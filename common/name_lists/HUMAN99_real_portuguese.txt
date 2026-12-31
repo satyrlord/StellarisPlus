@@ -1,4 +1,4 @@
-﻿### Portuguese Names
+### Portuguese Names
 ### Created by The Cuirassier (16/07/2016) (aka CT-6827 on the PI forums) updated on 19/03/2021
 
 
@@ -251,7 +251,7 @@ cybrxkhan_real_portuguese = {
 			}
 		}
 
-		pc_savanna = {
+		pc_savannah = {
 			names = {
 				"Chantarim" "Entrocamento" "Torres Novas" "Golegã" "Azinhaga" "Pombalinho" "Alcanhões" "Vale de Carros" "Cantarinhas" "Pernancha" "Junco" "Mata  Fome" "Almoster" "Cortiçada" "Pontével" "Azambuja" "Marinhais" "Malhada" "Cantarinhas" "Junco" "Cruzetp" "Serrão" "Riba" "Chamusca" "Jardoa" "Alcanena" "Abrã" "Gançaria" "Alcobertas" "Rio Maior" "PussosArega" "Castanheira" "Ferreira" "Zêzere" "Ourém" "Moita" "Formigais" "Carregueiros" "Cem Soldos" "Paialvo" "Assentiz" "Chancelaria" "Pedrógão" "Casalinho" "Sardoal" "Martinchel" "Mação" "Tramagal" "Sardoal" "Abrantes" 
 			}

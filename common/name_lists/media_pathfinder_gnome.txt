@@ -1,4 +1,4 @@
-﻿### Pathfinder Gnome
+### Pathfinder Gnome
 ### Names all from random name generation at http://fantasynamegenerators.com/
 
 cybrxkhan_pathfinder_gnome = {
@@ -54,7 +54,7 @@ cybrxkhan_pathfinder_gnome = {
 		military_station_large = {}	
 	}
 	
-	Fleet_names = {
+	fleet_names = {
 		random_names = {
 			"Qrulna Startrekkers" "Vrildas Startrekkers" "Pikou Startrekkers" "Krug Startrekkers" "Dobnuos Startrekkers" "Glims Startrekkers" "Thadrittlo Startrekkers" "Fathusp Startrekkers" "Brunt Startrekkers" "Gizbingnuoth Startrekkers" 
 		}

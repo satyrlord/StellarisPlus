@@ -9,13 +9,13 @@ and subsequent content changes).
 Integrated Workshop mods:
 
 - BPV Reborn - Zone Single Row Mode (Workshop ID: 3485762595)
-  Last updated: 2026-06-21
+  Last updated: 2026-12-31
   Source: backup/3485762595/
   Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=3485762595>
   Author: Sakura <https://steamcommunity.com/id/sgjsakura/myworkshopfiles/?appid=281990>
 
 - BPVR - More Building Slots (Workshop ID: 3576125834)
-  Last updated: 2026-06-21
+  Last updated: 2026-12-31
   Source: backup/3576125834/
   Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=3576125834>
   Author: Sakura <https://steamcommunity.com/id/sgjsakura/myworkshopfiles/?appid=281990>
@@ -27,7 +27,7 @@ Integrated Workshop mods:
   Author: SeeleDE <https://steamcommunity.com/profiles/76561198051415785/myworkshopfiles/?appid=281990>
 
 - Permanent Decisions - Encourage Planetary Growth / Distribute Luxury
-  Last updated: 2026-05-31
+  Last updated: 2026-12-31
   Goods (Workshop ID: 1783381443)
   Source: backup/1783381443/
   Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=1783381443>
@@ -46,25 +46,25 @@ Integrated Workshop mods:
   Author: Hong Meiling <https://steamcommunity.com/id/hong-meiling/myworkshopfiles/?appid=281990>
 
 - Stellar Legions MAIN Reupload (Workshop ID: 3439854455)
-  Last updated: 2026-05-31
+  Last updated: 2026-12-31
   Source: backup/3439854455/
   Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=3439854455>
   Author: Hann3o <https://steamcommunity.com/profiles/76561198128187590/myworkshopfiles/?appid=281990>
 
 - Simple Traditions (Workshop ID: 2436408502)
-  Last updated: 2026-05-31
+  Last updated: 2026-12-31
   Source: backup/2436408502/
   Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=2436408502>
   Author: Drassi <https://steamcommunity.com/profiles/76561198016849029/myworkshopfiles/?appid=281990>
 
 - Plentiful Traditions 4.2.x (Workshop ID: 1311725711)
-  Last updated: 2026-10-04
+  Last updated: 2026-12-31
   Source: backup/1311725711/
   Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=1311725711>
   Author: Abominus [GER] <https://steamcommunity.com/id/SI-Abominus/myworkshopfiles/?appid=281990>
 
 - More Zones (district specializations) (Workshop ID: 3513435391)
-  Last updated: 2026-07-28
+  Last updated: 2026-12-31
   Source: backup/3513435391/
   Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=3513435391>
   Author: Nobody <https://steamcommunity.com/id/absolute_nobody/myworkshopfiles/?appid=281990>
@@ -76,7 +76,7 @@ Integrated Workshop mods:
   Author: Kasako
 
 - Cybrxkhan's Assortment of Namelists for Stellaris (Workshop ID: 682691478)
-  Last updated: 2026-07-12
+  Last updated: 2026-12-31
   Source: backup/682691478/
   Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=682691478>
   Author: cybrxkhan <https://steamcommunity.com/profiles/76561198030765209/myworkshopfiles/?appid=281990>
@@ -88,7 +88,7 @@ Integrated Workshop mods:
   Author: (see Workshop page)
 
 - More AI Personalities (Workshop ID: 701432146)
-  Last updated: 2026-06-19
+  Last updated: 2026-12-31
   Source: backup/701432146/
   Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=701432146>
   Author: cybrxkhan <https://steamcommunity.com/profiles/76561198030765209/myworkshopfiles/?appid=281990>
@@ -124,7 +124,7 @@ Integrated Workshop mods:
   Author: Zefnar <https://steamcommunity.com/profiles/76561198047900754/myworkshopfiles/?appid=281990>
 
 - Echoes of the Fallen (Workshop ID: 3696989150)
-  Last updated: 2026-06-19
+  Last updated: 2026-12-31
   Source: backup/3696989150/
   Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=3696989150>
   Author: (see Workshop page)

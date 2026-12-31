@@ -1,3 +1,4 @@
+# OVERRIDE: zz_sp_ — More AI Personalities definitions, common/personalities/
 ##### Behaviours:
 # conqueror -> Will they conquer planets from other empires?
 # subjugator -> Will they vassalise other empires?
@@ -1910,7 +1911,7 @@ map_slave_traders = {
 		OR = {
 			has_authority = auth_corporate
 			has_valid_civic = civic_corporate_dominion
-			has_megacorp = no
+			has_megacorp_dlc = no
 		}
 		has_policy_flag = slavery_allowed
 		NOR = {
@@ -4689,7 +4690,7 @@ map_lazy_managers = {
 		OR = {
 			has_authority = auth_corporate
 			has_valid_civic = civic_corporate_dominion
-			has_megacorp = no
+			has_megacorp_dlc = no
 		}
 	}
 	
@@ -4711,12 +4712,12 @@ map_lazy_managers = {
 		}
 		modifier = {
 			add = 1
-			has_megacorp = no
+			has_megacorp_dlc = no
 			has_authority = auth_oligarchic
 		}		
 		modifier = {
 			add = -93
-			has_megacorp = no
+			has_megacorp_dlc = no
 		}
 		modifier = {
 			add = 1

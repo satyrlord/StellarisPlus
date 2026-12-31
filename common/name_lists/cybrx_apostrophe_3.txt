@@ -1,4 +1,4 @@
-﻿### Fantasy apostrophe_3
+### Fantasy apostrophe_3
 ### This is kind of a parody of all those apostrophes in fantasy and sci'fi
 ### However, I quickly whipped up a conlang phonology for this one, so the apostrophes here actually make logical sense - in this case, the apostrophes represent ejective consonants
 ### For more on ejective consonants, and one way real world languages use apostrophes, see here: https://en.wikipedia.org/wiki/Ejective_consonant
@@ -76,7 +76,7 @@ cybrxkhan_fantasy_apostrophe_3 = {
 		#outpost_station = {	}
 	}
 	
-	Fleet_names = {
+	fleet_names = {
 		random_names = {
 			"Picoca Squadron" "Hecan Squadron" "Olak'a Squadron" "Tasul'o Squadron" "Sepel Squadron" "Yt'ypho Squadron" "K'esheta Squadron" "Ishemut Squadron" "Shosar Squadron" "Urashuth Squadron" "Mamyn Squadron" 
 		}

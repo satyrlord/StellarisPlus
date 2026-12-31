@@ -1,4 +1,4 @@
-﻿### Fantasy welsh
+### Fantasy welsh
 ### Names from donjon.com and the Silkie name generator at http://fantasynamegenerators.com/
 
 cybrxkhan_fantasy_celtic = {
@@ -54,7 +54,7 @@ cybrxkhan_fantasy_celtic = {
 		military_station_large = {}	
 	}
 	
-	Fleet_names = {
+	fleet_names = {
 		random_names = {
 			"Lírt Fleet" "Dánnlínn Fleet" "Comhlói Fleet" "Turúilmoth Fleet" "Fáthigo Fleet" "Fom Fleet" "Agnemhu Fleet" 
 		}

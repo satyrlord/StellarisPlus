@@ -1,4 +1,4 @@
-# OVERRIDE: vanilla 4.5 copy; only zone_building_slots_add uses @BPV_ZONE_SLOT (BPVR More Building Slots).
+# OVERRIDE: vanilla 4.6.2 copy; only zone_building_slots_add uses @BPV_ZONE_SLOT (BPVR More Building Slots).
 base_buildtime = @zone_buildtime
 
 resources = {
@@ -22,6 +22,15 @@ included_building_sets = {
 	fortress
 	generator_automation
 	fallen_empire_generator
+}
+
+triggered_buildings = {
+	trigger = {
+		owner? = { has_active_tenet = tenet_autonomy }
+	}
+	included_building_sets = {
+		research
+	}
 }
 
 planet_modifier = {
